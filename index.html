@@ -15,7 +15,7 @@ header button{flex:0 1 150px;font:400 20px/1 Corsivo}#sofia[aria-pressed=true]{b
 #fila{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}#fila::-webkit-scrollbar{display:none}
 #fila figure{position:relative;flex:0 0 100%;height:100%;scroll-snap-align:center;scroll-snap-stop:always}
 #fila img{position:absolute;inset:4px 10px;width:calc(100% - 20px);height:calc(100% - 8px);object-fit:contain;filter:drop-shadow(0 3px 9px #0007)}
-nav{justify-content:space-between;max-width:560px;width:100%;margin:auto}nav button{width:64px;padding:0;display:grid;place-items:center}nav svg{width:22px;height:22px}#azioni{display:flex;gap:10px;justify-self:center;width:min(100% - 24px,420px);margin:0 0 10px}#azioni button{flex:1;display:flex;align-items:center;justify-content:center;gap:9px;height:48px;border-radius:24px;padding:0 10px;background:#fdf3dc;color:#24324a;font-weight:700;font-size:17px}#azioni [hidden]{display:none}#azioni svg{width:22px;height:22px;flex:none}#dai:disabled{opacity:.65}
+nav{justify-content:space-between;max-width:560px;width:100%;margin:auto}nav button{width:64px;padding:0;display:grid;place-items:center}nav svg{width:22px;height:22px}#azioni{display:flex;gap:10px;justify-self:center;width:min(100% - 24px,420px);margin:0 0 10px}#azioni button{flex:1;display:flex;align-items:center;justify-content:center;gap:9px;height:48px;border-radius:24px;padding:0 10px;background:#fdf3dc;color:#24324a;font-weight:700;font-size:17px}#azioni [hidden]{display:none}#azioni svg{width:22px;height:22px;flex:none}#azioni button:disabled{opacity:.65}
 #msg{position:absolute;left:12px;right:12px;bottom:126px;text-align:center;pointer-events:none}#msg span{display:inline-block;background:#24324a;color:#fff;border-radius:16px;padding:10px 18px;box-shadow:0 3px 14px #0008}#msg span:empty{display:none}#num{font-variant-numeric:tabular-nums}
 </style></head><body>
 <div id="app"><header><button id="sofia">Sofia</button><button id="matteo">Matteo</button></header>
@@ -29,18 +29,18 @@ const vai=n=>fila.scrollTo({left:n*fila.clientWidth,behavior:modo});
 // ---------- condividi o stampa: il PDF si prepara prima, cosi' al tocco il menu del telefono si apre subito ----------
 const pdf={};let libro='',salva=null,occupato=0;
 const nome=k=>`Il libro di ${k=='sofia'?'Sofia':'Matteo'}.pdf`;
-const stato=()=>{const p=!pdf[libro];$('dai').disabled=p||!!occupato;$('dait').textContent=p?'Preparo…':'Stampa'};
+const stato=()=>{const p=!pdf[libro];$('dai').disabled=$('link').disabled=p||!!occupato;$('dait').textContent=p?'Preparo…':'Stampa'};
 let tm=0;const dillo=t=>{$('msgt').textContent=t;clearTimeout(tm);if(t)tm=setTimeout(()=>$('msgt').textContent='',5000)};
-async function prepara(k){libro=k;stato();if(!pdf[k])try{const r=await fetch(k+'.pdf');if(!r.ok)throw 0;pdf[k]=new File([await r.blob()],nome(k),{type:'application/pdf'})}catch{if(libro==k){$('dait').textContent='PDF non disponibile';dillo('Il PDF non si è caricato. Controlla la connessione e tocca di nuovo il nome del libro.')}return}stato()}
+async function prepara(k){libro=k;stato();if(!pdf[k])try{const r=await fetch(k+'.pdf?v=2');if(!r.ok)throw 0;pdf[k]=new File([await r.blob()],nome(k),{type:'application/pdf'})}catch{if(libro==k){$('dait').textContent='PDF non disponibile';dillo('Il PDF non si è caricato. Controlla la connessione e tocca di nuovo il nome del libro.')}return}stato()}
 if(self.claude?.use)claude.use('downloads').then(d=>salva=d).catch(()=>{});
-// Condividi manda il link della pagina (si sfoglia in orizzontale), non il PDF. Dentro Claude la condivisione non esiste: il tasto compare solo nel sito
-if(navigator.share&&!self.claude){$('link').hidden=false;$('link').onclick=async()=>{try{await navigator.share({title:`Il libro di ${libro=='sofia'?'Sofia':'Matteo'}`,url:location.href.split('#')[0]+'#'+libro})}catch(e){if(e?.name!='AbortError')dillo('Il menu non si è aperto. Riprova.')}}}
-$('dai').onclick=async()=>{const f=pdf[libro];if(!f||occupato)return;occupato=1;stato();try{
+// Condividi e Stampa aprono il menu del telefono con il PDF del libro. Dentro Claude il menu non esiste: Condividi compare solo nel sito
+const manda=async()=>{const f=pdf[libro];if(!f||occupato)return;occupato=1;stato();try{
   if(salva)await salva.save({filename:f.name,data:f});
-  else if(navigator.canShare?.({files:[f]}))await navigator.share({files:[f],title:f.name.slice(0,-4)});
+  else if(navigator.canShare?.({files:[f]}))await navigator.share({files:[f]});
   else{const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000);dillo('PDF scaricato: aprilo per stamparlo.')}
  }catch(e){if(e?.name!='AbortError'&&e?.code!='declined')dillo('Il menu non si è aperto. Riprova.')}finally{occupato=0;stato()}};
-function apri(k){fila.innerHTML=Array.from({length:N},(_,p)=>`<figure><img src="${k}-${String(p+1).padStart(2,'0')}.jpg" alt="Il libro di ${k=='sofia'?'Sofia':'Matteo'}, pagina ${p+1}"></figure>`).join('');fila.scrollLeft=0;for(const q of['sofia','matteo'])$(q).setAttribute('aria-pressed',q==k);segna();prepara(k)}
+$('dai').onclick=manda;$('link').onclick=manda;$('link').hidden=!navigator.share||!!self.claude;
+function apri(k){fila.innerHTML=Array.from({length:N},(_,p)=>`<figure><img src="${k}-${String(p+1).padStart(2,'0')}.jpg?v=2" alt="Il libro di ${k=='sofia'?'Sofia':'Matteo'}, pagina ${p+1}"></figure>`).join('');fila.scrollLeft=0;for(const q of['sofia','matteo'])$(q).setAttribute('aria-pressed',q==k);segna();prepara(k)}
 fila.addEventListener('scroll',segna,{passive:true});
 $('suc').onclick=()=>vai(i+1);$('pre').onclick=()=>vai(i-1);$('sofia').onclick=()=>apri('sofia');$('matteo').onclick=()=>apri('matteo');
 addEventListener('resize',()=>{const q=i;requestAnimationFrame(()=>fila.scrollTo({left:q*fila.clientWidth}))});
