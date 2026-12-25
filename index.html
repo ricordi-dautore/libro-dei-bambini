@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><title>Versione stampabile</title>
+<meta name="claude:search" content="Le pagine A4 da stampare dei libri di disegni di Sofia e Matteo, da sfogliare in orizzontale col dito, una pagina alla volta. Un pulsante stampa il PDF. In alto si sceglie il libro, in basso ci sono le frecce e il numero di pagina. Aspetto da quaderno di scuola, rosso corallo e azzurro.">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:Corsivo;src:url(pw.ttf)}@font-face{font-family:Testo;src:url(fg.ttf);font-weight:300 900}
+:root{color-scheme:light}*{-webkit-text-size-adjust:100%!important;box-sizing:border-box;min-width:0;margin:0}
+html,body{height:100%;overflow:hidden}body{background:#1d3346;color:#fdf3dc;font:600 16px/1.3 Testo,system-ui,sans-serif}
+button{font:inherit;color:inherit;border:0;background:#fdf3dc26;height:44px;border-radius:22px;padding:0 18px;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:3px solid #f3c23c;outline-offset:2px}button:disabled{opacity:.3}
+#app{position:fixed;inset:0 0 env(safe-area-inset-bottom);display:grid;grid-template-rows:auto minmax(0,1fr) auto auto}
+header,nav{display:flex;align-items:center;justify-content:center;gap:10px;padding:8px 12px}
+header button{flex:0 1 150px;font:400 20px/1 Corsivo}#sofia[aria-pressed=true]{background:#d9583b;color:#fff}#matteo[aria-pressed=true]{background:#4f80a6;color:#fff}
+#fila{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}#fila::-webkit-scrollbar{display:none}
+#fila figure{position:relative;flex:0 0 100%;height:100%;scroll-snap-align:center;scroll-snap-stop:always}
+#fila img{position:absolute;inset:4px 10px;width:calc(100% - 20px);height:calc(100% - 8px);object-fit:contain;filter:drop-shadow(0 3px 9px #0007)}
+nav{justify-content:space-between;max-width:560px;width:100%;margin:auto}nav button{width:64px;padding:0;display:grid;place-items:center}nav svg{width:22px;height:22px}#azioni{display:flex;gap:10px;justify-self:center;width:min(100% - 24px,420px);margin:0 0 10px}#azioni button{flex:1;display:flex;align-items:center;justify-content:center;gap:9px;height:48px;border-radius:24px;padding:0 10px;background:#fdf3dc;color:#24324a;font-weight:700;font-size:17px}#azioni [hidden]{display:none}#azioni svg{width:22px;height:22px;flex:none}#dai:disabled{opacity:.65}
+#msg{position:absolute;left:12px;right:12px;bottom:126px;text-align:center;pointer-events:none}#msg span{display:inline-block;background:#24324a;color:#fff;border-radius:16px;padding:10px 18px;box-shadow:0 3px 14px #0008}#msg span:empty{display:none}#num{font-variant-numeric:tabular-nums}
+</style></head><body>
+<div id="app"><header><button id="sofia">Sofia</button><button id="matteo">Matteo</button></header>
+<div id="fila" tabindex="0" aria-label="Pagine del libro"></div>
+<nav><button id="pre" aria-label="Pagina precedente"><svg viewBox="0 0 22 22"><path d="M14 4l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span id="num" aria-live="polite"></span><button id="suc" aria-label="Pagina seguente"><svg viewBox="0 0 22 22"><path d="M8 4l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button></nav>
+<div id="azioni"><button id="link" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M8 7l4-4 4 4M7 11H5v10h14V11h-2"/></svg><span>Condividi</span></button><button id="dai"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8V3h10v5M7 17H4V8h16v9h-3M7 14h10v7H7z"/></svg><span id="dait">Stampa</span></button></div><p id="msg" role="status"><span id="msgt"></span></p></div>
+<script>{
+const $=i=>document.getElementById(i),fila=$('fila'),N=12,modo=matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth';let i=0;
+const segna=()=>{i=Math.max(0,Math.min(N-1,Math.round(fila.scrollLeft/fila.clientWidth)));$('num').textContent=`${i+1} di ${N}`;$('pre').disabled=i==0;$('suc').disabled=i==N-1};
+const vai=n=>fila.scrollTo({left:n*fila.clientWidth,behavior:modo});
+// ---------- condividi o stampa: il PDF si prepara prima, cosi' al tocco il menu del telefono si apre subito ----------
+const pdf={};let libro='',salva=null,occupato=0;
+const nome=k=>`Il libro di ${k=='sofia'?'Sofia':'Matteo'}.pdf`;
+const stato=()=>{const p=!pdf[libro];$('dai').disabled=p||!!occupato;$('dait').textContent=p?'Preparo…':'Stampa'};
+let tm=0;const dillo=t=>{$('msgt').textContent=t;clearTimeout(tm);if(t)tm=setTimeout(()=>$('msgt').textContent='',5000)};
+async function prepara(k){libro=k;stato();if(!pdf[k])try{const r=await fetch(k+'.pdf');if(!r.ok)throw 0;pdf[k]=new File([await r.blob()],nome(k),{type:'application/pdf'})}catch{if(libro==k){$('dait').textContent='PDF non disponibile';dillo('Il PDF non si è caricato. Controlla la connessione e tocca di nuovo il nome del libro.')}return}stato()}
+if(self.claude?.use)claude.use('downloads').then(d=>salva=d).catch(()=>{});
+// Condividi manda il link della pagina (si sfoglia in orizzontale), non il PDF. Dentro Claude la condivisione non esiste: il tasto compare solo nel sito
+if(navigator.share&&!self.claude){$('link').hidden=false;$('link').onclick=async()=>{try{await navigator.share({title:`Il libro di ${libro=='sofia'?'Sofia':'Matteo'}`,url:location.href.split('#')[0]+'#'+libro})}catch(e){if(e?.name!='AbortError')dillo('Il menu non si è aperto. Riprova.')}}}
+$('dai').onclick=async()=>{const f=pdf[libro];if(!f||occupato)return;occupato=1;stato();try{
+  if(salva)await salva.save({filename:f.name,data:f});
+  else if(navigator.canShare?.({files:[f]}))await navigator.share({files:[f],title:f.name.slice(0,-4)});
+  else{const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000);dillo('PDF scaricato: aprilo per stamparlo.')}
+ }catch(e){if(e?.name!='AbortError'&&e?.code!='declined')dillo('Il menu non si è aperto. Riprova.')}finally{occupato=0;stato()}};
+function apri(k){fila.innerHTML=Array.from({length:N},(_,p)=>`<figure><img src="${k}-${String(p+1).padStart(2,'0')}.jpg" alt="Il libro di ${k=='sofia'?'Sofia':'Matteo'}, pagina ${p+1}"></figure>`).join('');fila.scrollLeft=0;for(const q of['sofia','matteo'])$(q).setAttribute('aria-pressed',q==k);segna();prepara(k)}
+fila.addEventListener('scroll',segna,{passive:true});
+$('suc').onclick=()=>vai(i+1);$('pre').onclick=()=>vai(i-1);$('sofia').onclick=()=>apri('sofia');$('matteo').onclick=()=>apri('matteo');
+addEventListener('resize',()=>{const q=i;requestAnimationFrame(()=>fila.scrollTo({left:q*fila.clientWidth}))});
+addEventListener('keydown',e=>{if(e.key=='ArrowRight'){e.preventDefault();vai(i+1)}if(e.key=='ArrowLeft'){e.preventDefault();vai(i-1)}});
+apri(location.hash=='#matteo'?'matteo':'sofia');
+}</script></body></html>
