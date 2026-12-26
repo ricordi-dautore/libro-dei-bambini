@@ -1,49 +1,106 @@
 <!DOCTYPE html>
-<html lang="it"><head><meta charset="utf-8"><title>Versione stampabile</title>
-<meta name="claude:search" content="Le pagine A4 da stampare dei libri di disegni di Sofia e Matteo, da sfogliare in orizzontale col dito, una pagina alla volta. Un pulsante stampa il PDF. In alto si sceglie il libro, in basso ci sono le frecce e il numero di pagina. Aspetto da quaderno di scuola, rosso corallo e azzurro.">
-<meta name="robots" content="noindex">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="it"><head><meta charset="utf-8"><title>Il libro dei bambini</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="theme-color" content="#17293a"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Libro bambini">
 <style>
-@font-face{font-family:Corsivo;src:url(pw.ttf)}@font-face{font-family:Testo;src:url(fg.ttf);font-weight:300 900}
-:root{color-scheme:light}*{-webkit-text-size-adjust:100%!important;box-sizing:border-box;min-width:0;margin:0}
-html,body{height:100%;overflow:hidden}body{background:#1d3346;color:#fdf3dc;font:600 16px/1.3 Testo,system-ui,sans-serif}
-button{font:inherit;color:inherit;border:0;background:#fdf3dc26;height:44px;border-radius:22px;padding:0 18px;cursor:pointer;touch-action:manipulation}
-button:focus-visible{outline:3px solid #f3c23c;outline-offset:2px}button:disabled{opacity:.3}
-#app{position:fixed;inset:0 0 env(safe-area-inset-bottom);display:grid;grid-template-rows:auto minmax(0,1fr) auto auto}
-header,nav{display:flex;align-items:center;justify-content:center;gap:10px;padding:8px 12px}
-header button{flex:0 1 150px;font:400 20px/1 Corsivo}#sofia[aria-pressed=true]{background:#d9583b;color:#fff}#matteo[aria-pressed=true]{background:#4f80a6;color:#fff}
-#fila{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}#fila::-webkit-scrollbar{display:none}
-#fila figure{position:relative;flex:0 0 100%;height:100%;scroll-snap-align:center;scroll-snap-stop:always}
-#fila img{position:absolute;inset:4px 10px;width:calc(100% - 20px);height:calc(100% - 8px);object-fit:contain;filter:drop-shadow(0 3px 9px #0007)}
-nav{justify-content:space-between;max-width:560px;width:100%;margin:auto}nav button{width:64px;padding:0;display:grid;place-items:center}nav svg{width:22px;height:22px}#azioni{display:flex;gap:10px;justify-self:center;width:min(100% - 24px,420px);margin:0 0 10px}#azioni button{flex:1;display:flex;align-items:center;justify-content:center;gap:9px;height:48px;border-radius:24px;padding:0 10px;background:#fdf3dc;color:#24324a;font-weight:700;font-size:17px}#azioni [hidden]{display:none}#azioni svg{width:22px;height:22px;flex:none}#azioni button:disabled{opacity:.65}
-#msg{position:absolute;left:12px;right:12px;bottom:126px;text-align:center;pointer-events:none}#msg span{display:inline-block;background:#24324a;color:#fff;border-radius:16px;padding:10px 18px;box-shadow:0 3px 14px #0008}#msg span:empty{display:none}#num{font-variant-numeric:tabular-nums}
-</style></head><body>
-<div id="app"><header><button id="sofia">Sofia</button><button id="matteo">Matteo</button></header>
-<div id="fila" tabindex="0" aria-label="Pagine del libro"></div>
-<nav><button id="pre" aria-label="Pagina precedente"><svg viewBox="0 0 22 22"><path d="M14 4l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span id="num" aria-live="polite"></span><button id="suc" aria-label="Pagina seguente"><svg viewBox="0 0 22 22"><path d="M8 4l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button></nav>
-<div id="azioni"><button id="link" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M8 7l4-4 4 4M7 11H5v10h14V11h-2"/></svg><span>Condividi</span></button><button id="dai"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8V3h10v5M7 17H4V8h16v9h-3M7 14h10v7H7z"/></svg><span id="dait">Stampa</span></button></div><p id="msg" role="status"><span id="msgt"></span></p></div>
+@font-face{font-family:Corsivo;src:url(pw.ttf);font-display:swap}@font-face{font-family:Testo;src:url(fg.ttf);font-weight:300 900;font-display:swap}@font-face{font-family:Gochi;src:url(gh.ttf);font-display:swap}
+:root{color-scheme:light}*{-webkit-text-size-adjust:100%!important;box-sizing:border-box;min-width:0;margin:0;-webkit-tap-highlight-color:transparent}
+body{background:#17293a;color:#24324a;font:500 17px/1.45 Testo,system-ui,sans-serif;overflow-x:clip}h1,h2,h3{font-family:Corsivo,cursive;font-weight:400;text-wrap:balance}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation}button:focus-visible,a:focus-visible{outline:3px solid #f3c23c;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.tasto{display:flex;align-items:center;justify-content:center;gap:10px;min-height:54px;border-radius:27px;padding:8px 26px;font-weight:700;font-size:18px;text-decoration:none;background:#f3c23c;color:#24324a;width:fit-content;margin:auto}
+/* inizio: lo scatolone */
+#su{background:radial-gradient(100% 55% at 50% 55%,#5b7f97 0,#2f4c63 52%,#1d3346 100%);color:#fdf3dc;display:grid;justify-items:center;overflow:hidden}
+#su svg{display:block;width:min(100%,calc((100svh - 60px)*.628),620px);height:auto;overflow:visible}
+.libro{cursor:pointer;outline:none}.libro .alza{transition:transform .55s cubic-bezier(.3,.9,.3,1)}.libro:active .alza,.libro.su .alza{transform:translateY(-60px)}.libro:focus-visible rect:first-child{stroke:#f3c23c;stroke-width:5}
+/* video intero */
+.tutto{background:#24435a;color:#fdf3dc;padding:46px 18px 50px;text-align:center}.tutto h2{font-size:clamp(30px,8.4vw,46px);line-height:1.6}.tutto p{max-width:29em;margin:4px auto 22px}
+.tutto button{display:block;width:min(64vw,300px);margin:auto}.tutto small{display:block;margin-top:12px;font-size:15px;color:#d9e3ec}
+.sonno{background:#1d3346;color:#fdf3dc}.chiaro{background:#fdfaf1}
+/* stampa */
+.carta{background:#3a6d92;overflow:hidden;color:#fff;padding:48px 18px 54px;text-align:center}.carta h2{font-size:clamp(30px,8.4vw,46px);line-height:1.6}.carta p{max-width:28em;margin:4px auto 10px}
+.fogli{display:block;position:relative;width:min(84vw,420px);aspect-ratio:1.2;margin:14px auto 26px}.fogli img{position:absolute;width:52%;height:auto;top:7%;border-radius:3px;box-shadow:0 8px 24px #0f1b2870}.fogli img:first-child{left:3%;transform:rotate(-5deg)}.fogli img:last-child{right:3%;top:11%;transform:rotate(5deg)}
+footer{padding:26px 20px calc(30px + env(safe-area-inset-bottom));text-align:center;color:#d9e3ec;font-size:14.5px}footer a{color:inherit}
+</style></head><body><script src="menu.js?v=1"></script>
+<section id="su"><h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)">Il libro dei bambini</h1><svg viewBox="0 0 540 860"><path d="M215 -400H325L500 520H40z" fill="#ffe9b8" opacity=".2"></path><g font-family="Corsivo" font-size="43" fill="#fff8e8" text-anchor="middle"><text x="270" y="86">Erano in soffitta.</text><text x="270" y="160">Adesso si aprono.</text></g><g transform="translate(0 190)"><ellipse cx="270" cy="585" rx="215" ry="22" fill="#0b1a27" opacity=".45"></ellipse><path d="M92 262L20 196L170 172L188 236z" fill="#b98955"></path><path d="M448 262L520 196L370 172L352 236z" fill="#b98955"></path><path d="M92 262L188 226H352L448 262L352 300H188z" fill="#5d3f22"></path><g class="libro" data-libro="sofia" tabindex="0" role="button" aria-label="Apri il libro di Sofia" transform="translate(84 66) rotate(-8)"><g class="alza"><rect width="168" height="250" rx="7" fill="#c04c31"></rect><rect width="160" height="250" rx="7" fill="#e4684a"></rect><rect width="17" height="250" rx="7" fill="#0002"></rect><path d="M160 0v34l-34 -34z" fill="#c04c31"></path><rect x="25" y="34" width="124" height="76" rx="5" fill="#fffdf6"></rect><rect x="29" y="38" width="116" height="68" rx="3" fill="none" stroke="#e4684a" stroke-width="1.6"></rect><text x="87" y="83" text-anchor="middle" font-family="Corsivo" font-size="30" fill="#24324a">Sofia</text></g></g><g class="libro" data-libro="matteo" tabindex="0" role="button" aria-label="Apri il libro di Matteo" transform="translate(286 44) rotate(7)"><g class="alza"><rect width="168" height="250" rx="7" fill="#376384"></rect><rect width="160" height="250" rx="7" fill="#4f80a6"></rect><rect width="17" height="250" rx="7" fill="#0002"></rect><path d="M160 0v34l-34 -34z" fill="#376384"></path><rect x="25" y="34" width="124" height="76" rx="5" fill="#fffdf6"></rect><rect x="29" y="38" width="116" height="68" rx="3" fill="none" stroke="#4f80a6" stroke-width="1.6"></rect><text x="87" y="83" text-anchor="middle" font-family="Corsivo" font-size="30" fill="#24324a">Matteo</text></g></g><path d="M92 262H448V572Q448 580 440 580H100Q92 580 92 572z" fill="#cfa06a"></path><path d="M92 262H448V276H92z" fill="#e0b783"></path><path d="M92 262L58 336L236 330L270 262z" fill="#dab07b"></path><path d="M448 262L482 336L304 330L270 262z" fill="#d3a770"></path><path d="M58 336L236 330L238 336L60 343z M482 336L304 330L302 336L480 343z" fill="#a97b49"></path><g font-family="Gochi" fill="#4a331d" text-anchor="middle"><text x="270" y="432" font-size="54" transform="rotate(-2 270 432)">QUADERNI</text><text x="270" y="480" font-size="32" transform="rotate(-2 270 478)">elementari, non buttare!</text></g><path d="M150 504q60 -9 118 -3t124 -5" stroke="#4a331d" stroke-width="3.5" fill="none" stroke-linecap="round"></path><text x="270" y="646" text-anchor="middle" font-family="Testo" font-weight="700" font-size="23" fill="#ffe9b8">Tocca il quaderno che vuoi aprire</text></g></svg></section>
+<style>
+.scene{padding:34px 16px 48px;max-width:1000px;margin:auto}.scene h1{font-size:clamp(30px,8.4vw,46px);line-height:1.6;text-align:center}.scene>p{text-align:center;max-width:30em;margin:6px auto 26px}
+.griglia{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 14px;align-items:start}@media(min-width:720px){.griglia{grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 26px}}
+.card{display:block;width:100%;text-align:left}.cop{position:relative;display:block;aspect-ratio:9/16;border-radius:14px;overflow:hidden;box-shadow:0 8px 22px #0007;background:#0f1b28}
+.cop img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}.card:active img{transform:scale(1.03)}
+.cop i{position:absolute;left:50%;top:44%;width:62px;height:62px;margin:-31px;border-radius:50%;background:#fffdf6f2;box-shadow:0 3px 14px #0007;display:grid;place-items:center}.cop i svg{width:26px;height:26px;margin-left:4px}
+.card b{display:block;font:400 clamp(17px,4.7vw,23px)/1.7 Corsivo,cursive;margin-top:8px}.card small{display:block;font-size:14px;letter-spacing:-.2px;color:#d9e3ec}
+</style><style>
+#film{position:fixed;inset:0;z-index:20;background:#0f1b28;display:none}#film.si{display:grid;place-items:center}
+#film video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#0f1b28}
+#chiudi{position:absolute;top:calc(12px + env(safe-area-inset-top));right:12px;z-index:3;width:46px;height:46px;border-radius:50%;background:#fdf3dce6;color:#24324a;display:grid;place-items:center}
+#attesa{position:relative;z-index:1;text-align:center;padding:0 30px;pointer-events:none}
+#dopo{position:absolute;inset:0;z-index:2;display:none;background:#0f1b28d9;place-content:center;justify-items:center;gap:14px;padding:24px;text-align:center}#dopo.si{display:grid}#dopo h2{font-size:27px;line-height:1.6;margin-bottom:6px}
+#dopo button{min-height:52px;width:min(82vw,340px);border-radius:26px;font-weight:700;background:#fdf3dc;color:#24324a;padding:6px 18px}#dopo button+button{background:none;color:#fdf3dc;box-shadow:inset 0 0 0 2px #fdf3dc}
+</style><style>
+.pd{padding:16px 16px 40px;max-width:1080px;margin:auto}
+.palco{height:min(112vw,56dvh);min-height:300px;display:grid;place-items:center}
+.conf{position:relative;height:auto;width:min(100%,calc(min(112vw,max(56dvh,300px))*var(--r)));aspect-ratio:var(--r);overflow:hidden;border-radius:12px;box-shadow:0 0 0 2.5px #24324a,0 8px 22px #24324a45;touch-action:pan-y;cursor:ew-resize;user-select:none;-webkit-user-select:none;background:#eee}
+.conf img{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;-webkit-user-drag:none;-webkit-touch-callout:none}.conf .pri{clip-path:inset(0 0 0 var(--x,50%))}
+.conf i{position:absolute;top:0;bottom:0;left:var(--x,50%);width:4px;margin-left:-2px;background:#d9583b;pointer-events:none}
+.conf i::after{content:"";position:absolute;left:50%;top:50%;width:48px;height:48px;margin:-24px;border-radius:50%;background:#d9583b url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 50 50'%3E%3Cpath d='M20 16l-9 9 9 9M30 16l9 9-9 9' fill='none' stroke='%23fff' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");box-shadow:0 2px 10px #0005}
+.conf b{position:absolute;top:12px;padding:5px 14px 6px;border-radius:20px;font-size:15px;color:#fff;pointer-events:none;transition:opacity .2s}.conf .d{left:12px;background:#c9492d}.conf .p{right:12px;background:#24324a}
+.conf input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;pointer-events:none}.conf:focus-within{outline:3px solid #24324a;outline-offset:3px}
+.pd h2{font-size:clamp(27px,7.6vw,40px);line-height:1.6;margin-top:8px}
+.mini{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0 14px}.mini button{border-radius:10px;overflow:hidden;border:2.5px solid #24324a;box-shadow:0 3px 9px #24324a45;aspect-ratio:1.12;background:#dfe9ef}.mini img{width:100%;height:100%;object-fit:cover;display:block}
+.mini button[aria-pressed=true]{outline:4px solid #d9583b;outline-offset:2px}.mini button:focus-visible{outline:4px solid #24324a;outline-offset:2px}
+.pd h3{font-size:23px;line-height:1.65}.nota{font-size:14.5px;color:#43516a}
+@media(min-width:820px){.pd{display:grid;grid-template-columns:1.1fr 1fr;gap:0 44px;padding:36px 28px}.palco{grid-row:1/6;height:min(78dvh,640px)}.conf{width:min(100%,calc(min(78dvh,640px)*var(--r)))}.pd h2{margin-top:0}}
+</style>
+<style>.scene h2.gr{font-size:clamp(30px,8.4vw,46px);line-height:1.6;text-align:center}@media(max-width:819px){.pd{padding-top:14px}.pd .palco{height:min(112vw,calc(56dvh - 40px))}.pd .conf{width:min(100%,calc(min(112vw,max(56dvh - 40px,300px))*var(--r)))}}</style>
+<section class="tutto" id="video"><h2>Il video intero</h2><p>Sei disegni, sei storie, una dopo l’altra. Da guardare tutti insieme.</p><button id="intero" aria-label="Guarda il video intero, 8 minuti"><span class="cop"><img src="video/c_intero.jpg" alt=""><i><svg viewBox="0 0 26 26"><path d="M5 2l19 11L5 24z" fill="#d9583b"/></svg></i></span></button><small>8 minuti, con musica e voce</small></section>
+<div class="sonno"><section class="scene"><h2 class="gr">I disegni che si svegliano</h2><p>Tocca una copertina: la scena si apre a schermo intero.</p><div class="griglia" id="griglia"></div></section></div>
+<div class="chiaro"><section class="pd" id="prima-dopo"><div class="palco"><div class="conf" id="conf"><img id="dop" alt=""><img id="pri" class="pri" alt=""><i></i><b class="d">Dopo</b><b class="p">Prima</b><input id="cur" type="range" min="0" max="100" value="50" aria-label="Sposta la linea tra prima e dopo"></div></div>
+<h2>Com’era, com’è</h2><p>Scegli un disegno e trascina la linea.</p><div class="mini" id="mini"></div><div aria-live="polite"><h3 id="tit"></h3><p id="che"></p><p class="nota" id="nota"></p></div></section></div>
+<section class="carta" id="stampa"><h2>Versione stampabile</h2><p>Le pagine dei due libri in formato A4: si sfogliano, si stampano in casa e si mandano su WhatsApp.</p><a class="fogli" href="stampa/" aria-label="Apri la versione stampabile"><img src="stampa/sofia-01.jpg" alt="" width="1240" height="1754" loading="lazy"><img src="stampa/matteo-01.jpg" alt="" width="1240" height="1754" loading="lazy"></a><a class="tasto" href="stampa/">Apri le pagine da stampare</a></section>
+<footer>Esempio dimostrativo: nomi, date e frasi sono inventati.<br>Disegni: progetto Animated Drawings di Meta, <a href="LICENZA-DISEGNI.txt">licenza MIT</a>.</footer>
+<div id="film" role="dialog" aria-modal="true" aria-label="Video"><p id="attesa"></p><div id="dopo"><h2 id="fatto"></h2><button id="prossima"></button><button id="rivedi">Rivedi questa scena</button></div><button id="chiudi" aria-label="Chiudi"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M3 3l14 14M17 3L3 17" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button></div>
 <script>{
-const $=i=>document.getElementById(i),fila=$('fila'),N=12,modo=matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth';let i=0;
-const segna=()=>{i=Math.max(0,Math.min(N-1,Math.round(fila.scrollLeft/fila.clientWidth)));$('num').textContent=`${i+1} di ${N}`;$('pre').disabled=i==0;$('suc').disabled=i==N-1};
-const vai=n=>fila.scrollTo({left:n*fila.clientWidth,behavior:modo});
-// ---------- condividi o stampa: il PDF si prepara prima, cosi' al tocco il menu del telefono si apre subito ----------
-const pdf={};let libro='',salva=null,occupato=0;
-const nome=k=>`Il libro di ${k=='sofia'?'Sofia':'Matteo'}.pdf`;
-const stato=()=>{const p=!pdf[libro];$('dai').disabled=$('link').disabled=p||!!occupato;$('dait').textContent=p?'Preparo…':'Stampa'};
-let tm=0;const dillo=t=>{$('msgt').textContent=t;clearTimeout(tm);if(t)tm=setTimeout(()=>$('msgt').textContent='',5000)};
-async function prepara(k){libro=k;stato();if(!pdf[k])try{const r=await fetch(k+'.pdf?v=2');if(!r.ok)throw 0;pdf[k]=new File([await r.blob()],nome(k),{type:'application/pdf'})}catch{if(libro==k){$('dait').textContent='PDF non disponibile';dillo('Il PDF non si è caricato. Controlla la connessione e tocca di nuovo il nome del libro.')}return}stato()}
-if(self.claude?.use)claude.use('downloads').then(d=>salva=d).catch(()=>{});
-// Condividi e Stampa aprono il menu del telefono con il PDF del libro. Dentro Claude il menu non esiste: Condividi compare solo nel sito
-const manda=async()=>{const f=pdf[libro];if(!f||occupato)return;occupato=1;stato();try{
-  if(salva)await salva.save({filename:f.name,data:f});
-  else if(navigator.canShare?.({files:[f]}))await navigator.share({files:[f]});
-  else{const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000);dillo('PDF scaricato: aprilo per stamparlo.')}
- }catch(e){if(e?.name!='AbortError'&&e?.code!='declined')dillo('Il menu non si è aperto. Riprova.')}finally{occupato=0;stato()}};
-$('dai').onclick=manda;$('link').onclick=manda;$('link').hidden=!navigator.share||!!self.claude;
-function apri(k){fila.innerHTML=Array.from({length:N},(_,p)=>`<figure><img src="${k}-${String(p+1).padStart(2,'0')}.jpg?v=2" alt="Il libro di ${k=='sofia'?'Sofia':'Matteo'}, pagina ${p+1}"></figure>`).join('');fila.scrollLeft=0;for(const q of['sofia','matteo'])$(q).setAttribute('aria-pressed',q==k);segna();prepara(k)}
-fila.addEventListener('scroll',segna,{passive:true});
-$('suc').onclick=()=>vai(i+1);$('pre').onclick=()=>vai(i-1);$('sofia').onclick=()=>apri('sofia');$('matteo').onclick=()=>apri('matteo');
-addEventListener('resize',()=>{const q=i;requestAnimationFrame(()=>fila.scrollTo({left:q*fila.clientWidth}))});
-addEventListener('keydown',e=>{if(e.key=='ArrowRight'){e.preventDefault();vai(i+1)}if(e.key=='ArrowLeft'){e.preventDefault();vai(i-1)}});
-apri(location.hash=='#matteo'?'matteo':'sofia');
+const $=i=>document.getElementById(i);
+const S=[['salvadanaio','Il salvadanaio','Sofia, prima elementare','1:13'],['pompiere','Da grande…','Matteo, prima elementare','1:11, con voce'],['mostro','Il mio mostro buono','Sofia, seconda elementare','1:09'],['aglio','L’aglio coraggioso','Matteo, seconda elementare','1:15'],['festa','La festa in cucina','Sofia, terza elementare','1:23'],['insetto','L’abbracciatutti','Matteo, terza elementare','1:13']],INT=['intero','Il video intero'];const dati=i=>i<0?INT:S[i];
+$('griglia').innerHTML=S.map((s,i)=>`<button class="card" data-i="${i}"><span class="cop"><img src="video/c_${s[0]}.jpg" alt="" loading="lazy"><i><svg viewBox="0 0 26 26"><path d="M5 2l19 11L5 24z" fill="#d9583b"/></svg></i></span><b>${s[1]}</b><small>${s[2]}</small><small>${s[3]}</small></button>`).join('');
+const iphone=/iP(hone|od)/.test(navigator.userAgent);let v=null,qui=0;
+// iPhone: senza playsInline il video si apre da solo nel lettore a schermo intero del telefono. Altrove riempie la finestra
+function apri(i){via();qui=i;$('film').classList.add('si');document.body.style.overflow='hidden';$('dopo').classList.remove('si');$('attesa').textContent='Si apre la scena…';
+ v=document.createElement('video');v.controls=true;v.preload='auto';v.playsInline=!iphone;v.poster=`video/c_${dati(i)[0]}.jpg`;v.src=`video/${dati(i)[0]}.mp4`;const x=v;
+ x.onplaying=()=>$('attesa').textContent='';
+ x.onended=()=>{if(x!==v)return;x.finito=1;if(x.webkitDisplayingFullscreen)x.webkitExitFullscreen?.();if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});const n=(i+1)%S.length;$('fatto').textContent=dati(i)[1];$('prossima').textContent=i<0?'Guarda le scene una per una':'La prossima: '+S[n][1];$('rivedi').textContent=i<0?'Rivedi il video intero':'Rivedi questa scena';$('dopo').classList.add('si')};
+ x.addEventListener('webkitendfullscreen',()=>setTimeout(()=>{if(x===v&&!x.ended&&!x.finito)chiudi()},250));
+ x.onerror=()=>{if(x===v)$('attesa').textContent='La scena non si apre. Controlla la connessione e riprova.'};
+ $('film').prepend(x);if(!iphone&&matchMedia('(pointer:coarse)').matches)$('film').requestFullscreen?.().catch(()=>{});x.play().catch(()=>{if(!x.error)$('attesa').textContent=''});$('chiudi').focus({preventScroll:true})}
+function via(){if(v){const x=v;v=null;x.pause();x.removeAttribute('src');x.load();x.remove()}$('dopo').classList.remove('si')}
+function chiudi(){via();if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});$('film').classList.remove('si');document.body.style.overflow='';(qui<0?$('intero'):$('griglia').querySelector(`[data-i="${qui}"]`)).focus({preventScroll:true})}
+$('griglia').addEventListener('click',e=>{const c=e.target.closest('.card');if(c)apri(+c.dataset.i)});
+$('chiudi').onclick=chiudi;$('rivedi').onclick=()=>apri(qui);$('prossima').onclick=()=>{if(qui<0){chiudi();$('griglia').scrollIntoView({block:'start'})}else apri((qui+1)%S.length)};$('intero').onclick=()=>apri(-1);
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&v&&!v.ended&&!v.finito)chiudi()});
+addEventListener('keydown',e=>{if(e.key=='Escape'&&$('film').classList.contains('si'))chiudi()});
+}</script>
+<script>{
+const D=[['mostro','Il mio mostro buono',1240,1500,'Via macchie, pieghe e carta ingiallita.',1],['festa','La festa in cucina',1512,2016,'Via il dito, le ombre e lo sfondo.',0],['salvadanaio','Il salvadanaio',1800,1350,'Via il grigio: la matita torna rosa.',0],['pompiere','Da grande…',1240,1500,'Via macchie, pieghe e carta ingiallita.',1],['aglio','L’aglio coraggioso',1512,2016,'Via le ombre e le pieghe della carta.',0],['insetto','L’abbracciatutti',1800,1348,'La matita quasi sparita torna a vedersi.',0]];
+const $=i=>document.getElementById(i),c=$('conf'),fermo=matchMedia('(prefers-reduced-motion:reduce)').matches;let giro=0;
+function linea(x){x=Math.max(0,Math.min(100,x));c.style.setProperty('--x',x+'%');$('cur').value=x;c.querySelector('.d').style.opacity=x<26?0:1;c.querySelector('.p').style.opacity=x>74?0:1}
+// quando si apre un disegno la linea si muove da sola, per far vedere il cambiamento
+function invito(){const g=++giro;linea(50);if(fermo)return;const t0=performance.now()+350,f=t=>{if(g!==giro)return;const k=Math.max(0,Math.min(1,(t-t0)/2600));linea(50+36*Math.sin(k*2*Math.PI)*(1-k*.25));if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+async function apri(i){const d=D[i],a=new Image,b=new Image;a.src='libro/'+d[0]+'_dopo.jpg';b.src='libro/'+d[0]+'_prima.jpg';document.querySelectorAll('#mini button').forEach((q,j)=>q.setAttribute('aria-pressed',j==i));const g=++giro;try{await Promise.all([a.decode(),b.decode()])}catch{}if(g!==giro)return;
+ c.style.setProperty('--r',d[2]/d[3]);$('dop').src=a.src;$('pri').src=b.src;$('dop').alt=d[1]+', restaurato';$('pri').alt=d[1]+', com’era';$('tit').textContent=d[1];$('che').textContent=d[4];$('nota').textContent=d[5]?'Esempio: foglio rovinato al computer.':'La foto di partenza è vera.';
+ const q=$('conf').getBoundingClientRect();if(q.top<56)$('conf').closest('.pd').scrollIntoView({behavior:fermo?'auto':'smooth',block:'start'});invito()}
+$('mini').innerHTML=D.map((d,i)=>`<button data-i="${i}" aria-label="${d[1]}"><img src="img/m_${d[0]}.jpg?v=3" loading="lazy" alt=""></button>`).join('');
+$('mini').addEventListener('click',e=>{const b=e.target.closest('button');if(b)apri(+b.dataset.i)});
+let giu=0;const da=e=>{const r=c.getBoundingClientRect();linea((e.clientX-r.left)/r.width*100)};
+c.addEventListener('pointerdown',e=>{giu=1;giro++;c.setPointerCapture(e.pointerId);da(e)});c.addEventListener('pointermove',e=>giu&&da(e));for(const n of['pointerup','pointercancel'])c.addEventListener(n,()=>giu=0);$('cur').addEventListener('input',e=>{giro++;linea(+e.target.value)});
+apri(0);
+// la linea si muove da sola quando la sezione arriva sullo schermo
+let visto=0;new IntersectionObserver((e,o)=>{if(e[0].isIntersecting&&!visto){visto=1;o.disconnect();invito()}},{threshold:.6}).observe(c);
+}</script>
+<script>{
+// lo scatolone: il quaderno toccato si solleva e si apre il suo libro
+const S=document.querySelector('#su svg'),va=l=>{l.classList.add('su');setTimeout(()=>location.href='libro/?k='+l.dataset.libro,matchMedia('(prefers-reduced-motion:reduce)').matches?0:420)};
+S.addEventListener('click',e=>{const l=e.target.closest('.libro');if(l)va(l)});S.addEventListener('keydown',e=>{const l=e.target.closest('.libro');if(l&&(e.key=='Enter'||e.key==' ')){e.preventDefault();va(l)}});
+// chi arriva da un'altra pagina trova la sezione giusta anche se caratteri e figure si caricano dopo
+if(location.hash.length>1){let mosso=0;for(const n of['touchstart','wheel','keydown'])addEventListener(n,()=>mosso=1,{once:true,passive:true});const a=()=>mosso||document.querySelector(location.hash)?.scrollIntoView({behavior:'instant'});document.fonts.ready.then(a);addEventListener('load',()=>{a();setTimeout(a,400)})}
+addEventListener('pageshow',()=>S.querySelectorAll('.libro').forEach(l=>l.classList.remove('su')));
 }</script></body></html>

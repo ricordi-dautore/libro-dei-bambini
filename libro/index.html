@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><title>Il libro dei bambini</title>
+<meta name="robots" content="noindex"><meta name="theme-color" content="#17293a"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Libro bambini">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:Corsivo;src:url(pw.ttf);font-weight:100 400}
+@font-face{font-family:Moderna;src:url(pm.ttf);font-weight:100 400}
+@font-face{font-family:Testo;src:url(fg.ttf);font-weight:300 900}
+@font-face{font-family:Mano;src:url(ph.ttf)}
+@font-face{font-family:Gochi;src:url(gh.ttf)}
+@font-face{font-family:Gaegu;src:url(ga.ttf)}
+@font-face{font-family:Penna;src:url(cv.ttf);font-weight:400 700}
+/* 1rem = 100 punti di una pagina larga 1080: tutto cresce insieme alla pagina */
+:root{color-scheme:light;font-size:36px;--ink:#24324a;--carta:#fdfaf1}
+*{-webkit-text-size-adjust:100%!important;text-size-adjust:100%!important;box-sizing:border-box;min-width:0;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+body{background:#1d3346;color:var(--ink);font:500 .46rem/1.4 Testo,system-ui,sans-serif;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+h1,h2,.c{font-family:Corsivo,cursive;font-weight:400}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:3px solid #f3c23c;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body><script src="../menu.js?v=1" data-base="../" data-pagina="libro"></script>
+<style>
+#menu{position:fixed!important;left:0;right:0}#scatola{position:fixed;inset:60px 0 0;display:grid;place-items:center;background:radial-gradient(90% 60% at 50% 50%,#5b7f97 0,#2f4c63 48%,#1d3346 100%);transition:opacity .6s;z-index:3}
+#scatola.via{opacity:0;pointer-events:none}
+#scatola>svg{width:100%;height:100%;display:block}
+.libro{cursor:pointer;outline:none}.libro .alza{transition:transform .75s cubic-bezier(.3,.9,.3,1)}
+.libro.su .alza{transform:translateY(-120px)}
+.libro:focus-visible rect:first-child{stroke:#f3c23c;stroke-width:5}
+</style>
+<div id="scatola"><svg viewBox="0 0 540 860" preserveAspectRatio="xMidYMid meet" id="disegnoScatola"></svg></div>
+<style>
+#app{position:fixed;inset:60px 0 0;display:grid;grid-template-rows:minmax(0,1fr) auto;justify-items:center;padding-bottom:env(safe-area-inset-bottom)}
+#libro{position:relative;align-self:center;overflow:hidden;background:var(--carta);touch-action:none;box-shadow:0 0 40px #0007}
+.pag{position:absolute;inset:0;overflow:hidden;visibility:hidden;display:flex;flex-direction:column;background-color:var(--carta)}
+.sofia .pag{--col:#c9492d;--f:#e4684a;--s:#c04c31;background-image:linear-gradient(#b9d0e688 1px,transparent 1px),linear-gradient(90deg,#b9d0e688 1px,transparent 1px);background-size:.54rem .54rem}
+.matteo .pag{--col:#3a6d92;--f:#4f80a6;--s:#376384;background-image:repeating-linear-gradient(transparent 0 .92rem,#9fbfdf88 0 calc(.92rem + 1px),transparent 0 1.44rem,#9fbfdf88 0 calc(1.44rem + 1px),transparent 0 1.92rem)}
+/* ombra della piega vicino alla costa */
+.pag::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#24324a3d 0,#24324a14 .28rem,transparent .8rem)}
+#piega{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:9}
+#barra{width:100%;max-width:560px;height:58px;display:grid;grid-template-columns:auto 48px minmax(0,1fr) auto;align-items:center;gap:8px;padding:0 10px;color:#fdf3dc;font-size:16px;font-weight:700}
+#barra button{height:44px;border-radius:22px;background:#fdf3dc26;display:flex;align-items:center;justify-content:center;gap:7px}#barra button:active{background:#fdf3dc55}
+#casa{padding:0 14px 0 11px}#frecce{display:flex;gap:6px}#frecce button{width:48px}#barra button:disabled{opacity:.3}
+#stella{color:#ffcf33}#barra #stella.qui{background:#ffcf33;color:#24324a}
+#barra svg{width:22px;height:22px;display:block;flex:none}#barra #stella svg{width:27px;height:27px}
+#num{font-variant-numeric:tabular-nums;text-align:center;font-size:15px;line-height:1.2}
+</style>
+<div id="app"><div id="libro"><canvas id="piega"></canvas></div>
+<nav id="barra"><button id="casa" aria-label="Quaderni: torna a scegliere il libro"><svg viewBox="0 0 22 22"><rect x="2" y="4" width="10" height="14" rx="1.6" fill="#e4684a" stroke="#fdf3dc" stroke-width="1.5" transform="rotate(-7 7 11)"/><rect x="10.5" y="4" width="10" height="14" rx="1.6" fill="#4f80a6" stroke="#fdf3dc" stroke-width="1.5" transform="rotate(7 15 11)"/></svg>Quaderni</button><button id="stella" aria-label="Vai all’elenco"><svg viewBox="0 0 24 24"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button><span id="num" aria-live="polite"></span><span id="frecce"><button id="prima" aria-label="Pagina precedente"><svg viewBox="0 0 22 22"><path d="M14 4l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button id="dopo" aria-label="Pagina seguente"><svg viewBox="0 0 22 22"><path d="M8 4l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button></span></nav></div>
+<style>
+/* copertina */
+.pag.cop,.pag.fine{background:var(--f)}
+.cop::before,.fine::before{content:"";position:absolute;left:0;top:0;bottom:0;width:.8rem;background:linear-gradient(90deg,#0003,#0001 70%,#0000001f)}
+.ang{position:absolute;right:0;width:2.1rem;height:2.1rem;background:var(--s)}.ang.a{top:0;clip-path:polygon(0 0,100% 0,100% 100%)}.ang.b{bottom:0;clip-path:polygon(100% 0,100% 100%,0 100%)}
+.cop{align-items:center;justify-content:space-evenly;padding:.7rem .5rem .6rem 1.3rem}
+.targa{position:relative;width:7.5rem;background:#fffdf6;border-radius:.2rem;padding:.2rem .3rem .5rem;text-align:center;box-shadow:0 .1rem .3rem #0005;z-index:1}
+.targa::before{content:"";position:absolute;inset:.16rem;border:2px solid var(--f);border-radius:.12rem}
+.targa h1{font-size:1.2rem;line-height:1.75}.targa p{font-size:.46rem;font-weight:600;line-height:1.4}
+.ritratto{position:relative;flex:0 1 9rem;min-height:0;aspect-ratio:.76;background:var(--carta);box-shadow:0 .2rem .5rem #0005;transform:rotate(2.2deg);display:flex;flex-direction:column;align-items:center;padding:.6rem .4rem .25rem;z-index:1}
+.ritratto img{flex:1;min-height:0;max-width:100%;object-fit:contain}.ritratto span{white-space:nowrap;font:.8rem/1.2 Gochi;margin-top:.15rem}
+.scotch{position:absolute;width:2.3rem;height:.62rem;background:#f3c23ccc;clip-path:polygon(0 0,3% 25%,0 50%,3% 75%,0 100%,100% 100%,97% 75%,100% 50%,97% 25%,100% 0)}
+.cop .c{color:#fff7ea;font-size:.5rem;line-height:1.8;z-index:1}
+/* testata comune */
+.testa{flex:none;padding:.42rem .55rem .12rem .6rem;background:var(--carta);border-bottom:2px solid #e39a93}
+.matteo .testa{background:#4f80a6;color:#fff;border:0}
+.testa p{display:flex;justify-content:space-between;font-weight:600;font-size:.46rem;line-height:1.3}.sofia .testa p b{color:var(--col)}.testa b{font-weight:700}
+.testa h2{font-size:.74rem;line-height:1.85;white-space:nowrap}
+/* foglio appeso */
+.posto{flex:1;min-height:0;container-type:size;display:grid;place-items:center;padding-top:.3rem}
+.foglio{position:relative;width:min(8.2rem,calc((100cqh - .95rem)*var(--r)));aspect-ratio:var(--r);transform:rotate(var(--g));display:block;cursor:pointer}
+.foglio>.im{position:absolute;inset:0;box-shadow:0 .12rem .4rem #24324a55;overflow:hidden;background:#fff}
+.foglio .im img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.foglio .era{clip-path:inset(0 100% 0 0);transition:clip-path 1.1s cubic-bezier(.5,0,.3,1)}.foglio.e .era{clip-path:inset(0)}
+.foglio .att{position:absolute;pointer-events:none}
+.bigl{flex:none;width:9.5rem;margin:0 auto;padding:.32rem .4rem .28rem;font:.76rem/1.24 Mano;transform:rotate(var(--g));box-shadow:0 .1rem .26rem #24324a40}
+.bigl i{float:right;font-style:normal}.bigl::after{content:'';display:block;clear:both}
+.certe{flex:none;text-align:center;font-size:.62rem;line-height:1.75;padding:0 .4rem}
+.tasti{flex:none;display:grid;grid-template-columns:1.25fr 1fr;gap:.28rem;padding:.36rem .5rem .42rem}
+.t{min-height:1.24rem;border-radius:.62rem;font-weight:700;font-size:.47rem;display:flex;align-items:center;justify-content:center;gap:.2rem;background:var(--col);color:#fff;padding:0 .3rem}
+.t.v{background:var(--carta);color:var(--col);box-shadow:inset 0 0 0 2px var(--col)}.t svg{width:.42rem;height:.42rem;flex:none}
+</style>
+<style>
+/* indice */
+.ind{padding:.55rem .6rem .5rem .75rem}.ind h2,.nome h2,.let h2,.fot h2{font-size:.84rem;line-height:1.8;white-space:nowrap}.let h2{font-size:.78rem}
+.matteo .ind,.matteo .fot{background-image:none}
+.ind>p,.nome>p,.let>p{font-size:.46rem;color:#43516a;font-weight:600}
+.ind ul{list-style:none;padding:0;margin:.3rem 0 0;flex:1;display:flex;flex-direction:column;justify-content:space-evenly;min-height:0}
+.ind button{display:grid;grid-template-columns:1.75rem 1fr auto;align-items:center;gap:.35rem;width:100%;text-align:left;min-height:1.3rem}
+.ind .mini{width:1.75rem;height:1.55rem;background:#fffefa center/contain no-repeat;box-shadow:0 .05rem .16rem #24324a45;display:grid;place-items:center;font-size:.42rem;color:#27408b;overflow:hidden}
+.ind strong{display:block;font:.68rem/1.15 Mano}.ind small{font-size:.42rem;color:#43516a}.ind em{font-style:normal;font-weight:700;color:var(--col);font-size:.5rem}
+/* nome */
+.nome{padding:.55rem .55rem .5rem .75rem}.righe{flex:1;display:grid;grid-template-rows:repeat(5,1fr);margin:.3rem -.55rem 0 -.75rem;min-height:0}
+.righe div{display:grid;grid-template-columns:3.2rem 1fr;align-items:center;padding-left:.75rem;border-top:2px solid #e39a93}.righe b{color:var(--col);font-size:.5rem}
+.firma{color:#27408b;white-space:nowrap;line-height:1.5;position:relative}.firma span{display:inline-block}
+.firma.scrivi{animation:scrivi 1.3s both cubic-bezier(.4,0,.5,1)}@keyframes scrivi{from{clip-path:inset(-20% 100% -20% -5%)}to{clip-path:inset(-20% -10% -20% -5%)}}
+/* lettera */
+.let{padding:.55rem .55rem .4rem .75rem}.let>p{margin-bottom:.28rem}.carta{flex:none;margin:auto 0;background:#fffefa;box-shadow:0 .12rem .4rem #24324a45;padding:.55rem .55rem .5rem;font:.75rem/1.36 Mano;color:#27408b;transform:rotate(-.7deg)}
+.carta p+p{margin-top:.34rem}.carta p:last-child{text-align:right;font:.6rem/1.8 Corsivo}
+/* foto */
+.fot{padding:.55rem .6rem .5rem .75rem;align-items:center}.fot h2{align-self:flex-start}
+.polaroid{position:relative;margin:auto 0;width:9rem;background:#fffefa;padding:.36rem .36rem .3rem;box-shadow:0 .2rem .55rem #24324a50;transform:rotate(-2deg);cursor:pointer}.polaroid img{width:100%;aspect-ratio:9/8;display:block}.polaroid span{display:block;text-align:center;font:.8rem/1.7 Mano}
+.fot>p{font:.7rem/1.3 Mano;text-align:center;margin-bottom:.35rem}.fot .t{align-self:stretch}
+/* fine */
+.fine{align-items:center;justify-content:center;gap:.6rem;padding:1rem .7rem 1rem 1.4rem;text-align:center;color:#fff}
+.fine h2{font-size:.78rem;line-height:1.8}.fine>*{z-index:1}.fine .t{background:#fffdf6;color:var(--s);align-self:stretch;min-height:1.4rem}.fine .t.v{background:none;color:#fff;box-shadow:inset 0 0 0 2px #fff}
+.fine small{font-size:.38rem;line-height:1.45;margin-top:.5rem}
+/* filmato */
+#film{position:fixed;inset:0;z-index:20;background:#0f1b28;display:none;color:#fdf3dc;font-size:17px}#film.si{display:grid;place-items:center}
+#film video{width:100%;height:100%;object-fit:contain;display:block}#film button{position:absolute;top:calc(12px + env(safe-area-inset-top));right:12px;height:44px;padding:0 18px;border-radius:22px;background:#fdf3dce8;color:#24324a;font-weight:700;font-size:16px;z-index:2}
+#attesa{position:absolute;text-align:center;padding:20px;pointer-events:none}
+</style>
+<div id="film" role="dialog" aria-modal="true" aria-label="Filmato"><p id="attesa"></p><button id="chiudi">Chiudi</button></div>
+<script>{
+const $=i=>document.getElementById(i),fermo=matchMedia('(prefers-reduced-motion:reduce)').matches;
+// ---------- contenuto: per una famiglia vera si cambia solo questa parte ----------
+const LIBRI={
+ sofia:{nome:'Sofia',anni:'dal 1996 al 2001',ritratto:'bimba.png',altro:'matteo',firmaDa:'Da settembre 1996 a giugno 2001',
+  disegni:[
+   {id:'salvadanaio',t:'Il salvadanaio',cl:'Prima elementare',d:'maggio 1997',w:1800,h:1350,g:'.7deg',att:[820,615],b:['#fffdf6','#27408b'],n:'Ci metteva i bottoni, uno al giorno: «Così ti compro una casa grande».'},
+   {id:'mostro',t:'Il mio mostro buono',cl:'Seconda elementare',d:'marzo 1998',w:1240,h:1500,g:'-.8deg',scotch:1,b:['#f8d766','#24324a'],n:'Diceva che dormiva sotto il letto e la proteggeva dal buio.'},
+   {id:'festa',t:'La festa in cucina',cl:'Terza elementare',d:'novembre 1998',w:1512,h:2016,g:'.7deg',att:[800,1067],b:['#f9bccb','#4a2338'],n:'Prima di cena spegnevo la luce e si ballava tutti in cucina.'}],
+  titLet:'Alla bambina che ero',lettera:['Cara Sofia,','la casa grande ancora non c’è, ma i bottoni sono in un barattolo in cucina. E lì, prima di cena, si balla ancora.','Sotto il letto ho guardato: il mostro non c’è più. Adesso dorme in questo libro.','Sofia'],
+  foto:'Il pompiere è suo fratello Matteo.'},
+ matteo:{nome:'Matteo',anni:'dal 1999 al 2004',ritratto:'buffo.png',altro:'sofia',firmaDa:'Da settembre 1999 a giugno 2004',
+  disegni:[
+   {id:'pompiere',t:'Da grande…',cl:'Prima elementare',d:'maggio 2000',w:1240,h:1500,g:'.6deg',att:[820,992],certe:'Certe risposte arrivano dopo ventisei anni.'},
+   {id:'aglio',t:'L’aglio coraggioso',cl:'Seconda elementare',d:'ottobre 2000',w:1512,h:2016,g:'.8deg',att:[800,1067],b:['#bfe0f3','#1f3350'],n:'Diceva: «Io dormo tranquillo, c’è l’aglio che scaccia i vampiri».'},
+   {id:'insetto',t:'L’abbracciatutti',cl:'Terza elementare',d:'maggio 2002',w:1800,h:1348,g:'.4deg',att:[820,614],b:['#cfe8a4','#26401f'],n:'Ha sei braccia, così li abbraccia tutti insieme e nessuno aspetta.'}],
+  titLet:'Al bambino che ero',lettera:['Caro Matteo,','il pompiere poi non l’ho fatto. Però dormo tranquillo, e di vampiri nemmeno l’ombra.','Di braccia ne ho solo due: ho imparato a stringere più forte. Tienimi un posto sull’amaca.','Matteo'],
+  foto:'La bambina con i codini è sua sorella Sofia.'}};
+const PLAY='<svg viewBox="0 0 20 20"><path d="M4 2l14 8-14 8z" fill="currentColor"/></svg>';
+// ---------- pagine ----------
+const sto=(a,s)=>a.map(([l,t])=>`<span style="transform:${t}">${l}</span>`).join('');
+const firme=n=>{const m=n.toUpperCase().split(''),mov=['rotate(-9deg) scale(1.15)','translateY(.1rem) rotate(6deg)','translateY(-.08rem) scale(-1,1)','translateY(.07rem) rotate(9deg)','rotate(-7deg) scale(1.2)','translateY(.05rem) rotate(8deg)'];
+ return[['Prima',`font:1.2rem Gaegu;letter-spacing:.12rem`,sto(m.map((l,i)=>[l,mov[i]]))],['Seconda','font:1.15rem Gochi',`<span style="transform:rotate(-3deg)">${n}</span>`],['Terza','font:.86rem Moderna',`<span style="transform:rotate(2deg)">${n}</span>`],['Quarta','font:.86rem Corsivo',n],['Quinta','font:600 1.3rem Penna',`<span style="transform:rotate(-5deg)">${n}</span>`]]};
+const pagine=(k,L)=>{const D=L.disegni,A=LIBRI[L.altro],voci=[...D.map((d,i)=>[2+i,d.t,d.cl,`style="background-image:url(${d.id}_dopo.jpg)"`,'']),[5,'Il nome che cresce','Dalla prima alla quinta','',`<span style="font-family:Corsivo">${L.nome}</span>`],[6,L.titLet,'La lettera','','<span style="font-family:Mano;font-size:.5rem">Car'+(k=='sofia'?'a':'o')+'…</span>'],[7,'Tutti insieme','La foto di gruppo','style="background-image:url(gruppo.jpg)"','']];
+return[
+`<section class="pag cop"><i class="ang a"></i><i class="ang b"></i><div class="targa"><h1>${L.nome}</h1><p>Scuola elementare<br>${L.anni}</p></div><div class="ritratto"><i class="scotch" style="top:-.3rem;left:calc(50% - 1.1rem);transform:rotate(-3deg)"></i><img src="${L.ritratto}" alt="Autoritratto di ${L.nome}"><span>quest${k=='sofia'?'a':'o'} sono io</span></div><p class="c">I suoi lavori più belli</p></section>`,
+`<section class="pag ind"><h2>Cosa c’è dentro</h2><p>Tocca una riga per andarci subito</p><ul>${voci.map(v=>`<li><button data-vai="${v[0]}"><span class="mini" ${v[3]}>${v[4]}</span><span><strong>${v[1]}</strong><small>${v[2]}</small></span><em>${v[0]+1}</em></button></li>`).join('')}</ul></section>`,
+...D.map(d=>{const a=d.att;return`<section class="pag dis"><div class="testa"><p><b>${d.cl}</b><span>${d.d}</span></p><h2>${d.t}</h2></div><div class="posto"><div class="foglio" data-film="${d.id}" style="--r:${(d.w/d.h).toFixed(4)};--g:${d.g}"><div class="im"><img src="${d.id}_dopo.jpg" alt="${d.t}, disegno restaurato"><img class="era" src="${d.id}_prima.jpg" alt=""></div>${a?`<img class="att" src="at_${d.id}.png" alt="" style="width:${108000/a[0]}%;left:${-(1080-a[0])*50/a[0]}%;top:${-14000/a[1]}%;height:${(a[1]+280)*100/a[1]}%">`:'<i class="scotch" style="background:#e4684acc;left:-.75rem;top:.05rem;transform:rotate(-36deg)"></i><i class="scotch" style="background:#e4684acc;right:-.75rem;top:.05rem;transform:rotate(36deg)"></i>'}</div></div>${d.n?`<div class="bigl" style="--g:${d.g=='-.8deg'?'.8deg':'-.8deg'};background:${d.b[0]};color:${d.b[1]}">${d.n}<i>mamma</i></div>`:`<p class="certe c">${d.certe}</p>`}<div class="tasti"><button class="t" data-film="${d.id}">${PLAY}Guarda la scena</button><button class="t v" data-era>Com’era</button></div></section>`}),
+`<section class="pag nome"><h2>Il nome che cresce</h2><p>${L.firmaDa}</p><div class="righe">${firme(L.nome).map((f,i)=>`<div><b>${f[0]}</b><span class="firma" style="${f[1]};line-height:1.5;animation-delay:${i*.5}s">${f[2]}</span></div>`).join('')}</div></section>`,
+`<section class="pag let"><h2>${L.titLet}</h2><p>La scrive chi quei disegni li ha fatti</p><div class="carta">${L.lettera.map(r=>`<p>${r}</p>`).join('')}</div></section>`,
+`<section class="pag fot"><h2>Tutti insieme</h2><div class="polaroid" data-film="insetto"><img src="gruppo.jpg" alt="Tutti i personaggi dei disegni alla festa in giardino"><span>nessuno resta fuori</span></div><p>${L.foto}</p><button class="t" data-film="insetto">${PLAY}Guarda la festa</button></section>`,
+`<section class="pag fine"><i class="ang a"></i><i class="ang b"></i><h2>Nello scatolone c’è anche il quaderno di ${A.nome}</h2><button class="t" data-libro="${L.altro}">Apri il libro di ${A.nome}</button><button class="t v" data-vai="0">Torna alla copertina</button><small>Esempio dimostrativo: nomi, date e frasi sono inventati.<br>Disegni: progetto Animated Drawings di Meta, licenza MIT.</small></section>`]};
+// ---------- scatolone ----------
+const quad=(k,c,s,x,y,r)=>`<g class="libro" data-libro="${k}" tabindex="0" role="button" aria-label="Apri il libro di ${LIBRI[k].nome}" transform="translate(${x} ${y}) rotate(${r})"><g class="alza"><rect width="168" height="250" rx="7" fill="${s}"/><rect width="160" height="250" rx="7" fill="${c}"/><rect width="17" height="250" rx="7" fill="#0002"/><path d="M160 0v34l-34 -34z" fill="${s}"/><rect x="25" y="34" width="124" height="76" rx="5" fill="#fffdf6"/><rect x="29" y="38" width="116" height="68" rx="3" fill="none" stroke="${c}" stroke-width="1.6"/><text x="87" y="83" text-anchor="middle" font-family="Corsivo" font-size="30" fill="#24324a">${LIBRI[k].nome}</text></g></g>`;
+$('disegnoScatola').innerHTML=`<path d="M215 -400H325L500 520H40z" fill="#ffe9b8" opacity=".2"/><g font-family="Corsivo" font-size="43" fill="#fff8e8" text-anchor="middle"><text x="270" y="86">Erano in soffitta.</text><text x="270" y="160">Adesso si aprono.</text></g><g transform="translate(0 190)"><ellipse cx="270" cy="585" rx="215" ry="22" fill="#0b1a27" opacity=".45"/><path d="M92 262L20 196L170 172L188 236z" fill="#b98955"/><path d="M448 262L520 196L370 172L352 236z" fill="#b98955"/><path d="M92 262L188 226H352L448 262L352 300H188z" fill="#5d3f22"/>${quad('sofia','#e4684a','#c04c31',84,66,-8)}${quad('matteo','#4f80a6','#376384',286,44,7)}<path d="M92 262H448V572Q448 580 440 580H100Q92 580 92 572z" fill="#cfa06a"/><path d="M92 262H448V276H92z" fill="#e0b783"/><path d="M92 262L58 336L236 330L270 262z" fill="#dab07b"/><path d="M448 262L482 336L304 330L270 262z" fill="#d3a770"/><path d="M58 336L236 330L238 336L60 343z M482 336L304 330L302 336L480 343z" fill="#a97b49"/><g font-family="Gochi" fill="#4a331d" text-anchor="middle"><text x="270" y="432" font-size="54" transform="rotate(-2 270 432)">QUADERNI</text><text x="270" y="480" font-size="32" transform="rotate(-2 270 478)">elementari, non buttare!</text></g><path d="M150 504q60 -9 118 -3t124 -5" stroke="#4a331d" stroke-width="3.5" fill="none" stroke-linecap="round"/><text x="270" y="646" text-anchor="middle" font-family="Testo" font-weight="700" font-size="23" fill="#ffe9b8">Tocca il quaderno che vuoi aprire</text></g>`;
+// ---------- misure ----------
+const libro=$('libro'),cv=$('piega'),g=cv.getContext('2d');let W=0,H=0,P=[],cur=0,gira=null,quale='';
+function misura(){const A=$('app'),vw=A.clientWidth,vh=A.clientHeight-parseFloat(getComputedStyle(A).paddingBottom)-$('barra').offsetHeight;W=Math.round(Math.min(vw,vh*.66));H=Math.round(Math.min(vh,W*2.1));document.documentElement.style.fontSize=W/10.8+'px';libro.style.width=W+'px';libro.style.height=H+'px';const r=Math.min(devicePixelRatio||1,2);cv.width=W*r;cv.height=H*r;g.setTransform(r,0,0,r,0,0);if(gira){gira=null;mostra()}adatta()}
+// se il telefono ingrandisce le scritte o il testo e' lungo, si rimpicciolisce quanto basta per restare nel foglio
+function adatta(){const R=W/10.8;P.forEach(p=>{const T=[...p.querySelectorAll('h1,h2,p,b,span,strong,small,em,i,.bigl,.carta,.t')].filter(e=>!e.closest('.firma'));T.forEach(e=>e.style.fontSize='');
+ const base=T.map(e=>parseFloat(getComputedStyle(e).fontSize)),set=(e,i,k)=>e.style.fontSize=base[i]*k+'px';
+ T.forEach((e,i)=>{if(!/^H/.test(e.tagName))return;for(let k=1;e.scrollWidth>e.clientWidth+1&&k>.5;)set(e,i,k-=.03)});
+ const f=[...p.children].filter(e=>!e.matches('.ang')&&getComputedStyle(e).position!='absolute').pop(),posto=p.querySelector('.posto'),troppo=()=>f.offsetTop+f.offsetHeight>H+1-(posto?0:R*.28)||posto&&posto.clientHeight<R*5.6||[...p.querySelectorAll('ul,.polaroid,.carta')].some(u=>u.scrollHeight>u.clientHeight+2);
+ const o=T.map(e=>parseFloat(getComputedStyle(e).fontSize));for(let k=1;troppo()&&k>.5;){k-=.03;T.forEach((e,i)=>e.style.fontSize=o[i]*k+'px')}})}
+addEventListener('resize',misura);misura();document.fonts.ready.then(adatta);
+// ---------- girare pagina: la carta si piega lungo la linea a meta' fra il dito e l'angolo ----------
+function mostra(){P.forEach((p,i)=>{p.style.visibility=i==cur?'visible':'hidden';p.style.clipPath='';p.style.zIndex=1;p.inert=i!=cur});g.clearRect(0,0,W,H);$('num').textContent=cur?`${cur+1} di ${P.length}`:'Sfoglia col dito';$('stella').classList.toggle('qui',cur==1);$('prima').disabled=cur==0;$('dopo').disabled=cur==P.length-1;
+ P[cur].querySelectorAll('.firma').forEach(f=>f.classList.add('scrivi'));P.forEach((p,i)=>i!=cur&&p.querySelectorAll('.scrivi,.foglio.e').forEach(f=>{f.classList.remove('scrivi','e');const b=p.querySelector('[data-era]');if(b)b.textContent='Com’era'}))}
+const taglia=(pol,mx,my,nx,ny,seg)=>{const o=[],d=p=>((p[0]-mx)*nx+(p[1]-my)*ny)*seg;pol.forEach((a,i)=>{const b=pol[(i+1)%pol.length],da=d(a),db=d(b);if(da<=0)o.push(a);if(da*db<0){const k=da/(da-db);o.push([a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k])}});return o};
+const limita=(x,y,cx,cy,r)=>{const d=Math.hypot(x-cx,y-cy);return d<=r?[x,y]:[cx+(x-cx)*r/d,cy+(y-cy)*r/d]};
+function piega(sopra,x,y,cy){[x,y]=limita(x,y,0,cy,W);[x,y]=limita(x,y,0,H-cy,Math.hypot(W,H));g.clearRect(0,0,W,H);const dx=W-x,dy=cy-y,l=Math.hypot(dx,dy);if(l<2){sopra.style.clipPath='';return}
+ const nx=dx/l,ny=dy/l,mx=(W+x)/2,my=(cy+y)/2,R=[[0,0],[W,0],[W,H],[0,H]],resta=taglia(R,mx,my,nx,ny,1),via=taglia(R,mx,my,nx,ny,-1);
+ sopra.style.clipPath=resta.length>2?`polygon(${resta.map(p=>p[0].toFixed(1)+'px '+p[1].toFixed(1)+'px').join(',')})`:'inset(0 100% 0 0)';
+ const trac=q=>{g.beginPath();q.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.closePath()};if(via.length<3)return;
+ const largo=Math.min(l*.45,W*.32);g.save();trac(via);g.clip();let s=g.createLinearGradient(mx,my,mx+nx*largo,my+ny*largo);s.addColorStop(0,'rgba(20,28,45,.42)');s.addColorStop(1,'rgba(20,28,45,0)');g.fillStyle=s;g.fillRect(0,0,W,H);g.restore();
+ const lembo=via.map(p=>{const k=2*((p[0]-mx)*nx+(p[1]-my)*ny);return[p[0]-k*nx,p[1]-k*ny]}),e=l/2;
+ g.save();g.shadowColor='rgba(20,28,45,.45)';g.shadowBlur=Math.min(26,l*.12)*(devicePixelRatio||1);trac(lembo);g.fillStyle='#fbf6e8';g.fill();g.restore();
+ s=g.createLinearGradient(mx,my,mx-nx*e,my-ny*e);s.addColorStop(0,'rgba(70,58,40,.42)');s.addColorStop(.07,'rgba(120,104,78,.2)');s.addColorStop(.2,'rgba(255,255,255,.75)');s.addColorStop(.45,'rgba(150,132,100,.1)');s.addColorStop(1,'rgba(120,104,78,.2)');trac(lembo);g.fillStyle=s;g.fill()}
+const cubo=k=>k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;
+function prepara(dir,cy,meta){const n=meta??cur+dir;if(n<0||n>=P.length||n==cur)return null;const sopra=P[dir>0?cur:n],sotto=P[dir>0?n:cur];P.forEach(p=>p.style.visibility='hidden');sotto.style.zIndex=1;sopra.style.zIndex=2;sopra.style.visibility=sotto.style.visibility='visible';sotto.style.clipPath='';return gira={dir,cy,n,sopra,x:dir>0?W:-W,y:cy}}
+function arriva(s,fatto,ms){const x0=s.x,y0=s.y,fine=(s.dir>0)==fatto?-W:W,su=s.cy?-1:1,t0=performance.now(),alto=Math.abs(fine-x0)/(2*W)*H*.13;s.auto=1;
+ const f=t=>{if(gira!==s)return;const k=fermo?1:Math.min(1,(t-t0)/ms),q=cubo(k);s.x=x0+(fine-x0)*q;s.y=y0+(s.cy-y0)*q+su*alto*Math.sin(Math.PI*q);piega(s.sopra,s.x,s.y,s.cy);if(k<1)requestAnimationFrame(f);else{gira=null;if(fatto)cur=s.n;mostra()}};f(t0)}
+function vai(dir,meta){if(gira)return;const s=prepara(dir,H,meta);if(s)arriva(s,true,1150)}
+$('dopo').onclick=()=>vai(1);$('stella').onclick=()=>vai(cur<1?1:-1,1);$('prima').onclick=()=>vai(-1);addEventListener('keydown',e=>{if($('film').classList.contains('si')){if(e.key=='Escape')chiudi();return}if(!P.length||!$('scatola').classList.contains('via'))return;if(e.key=='ArrowRight')vai(1);if(e.key=='ArrowLeft')vai(-1)});
+// dito
+let giu=null,trascinato=0;
+libro.addEventListener('pointerdown',e=>{if(gira||!e.isPrimary)return;const r=libro.getBoundingClientRect();giu={x:e.clientX-r.left,y:e.clientY-r.top,l:r.left,a:r.top,id:e.pointerId,v:0,tx:e.clientX,tt:e.timeStamp};trascinato=0});
+addEventListener('pointermove',e=>{if(!giu||e.pointerId!=giu.id)return;const x=e.clientX-giu.l,y=e.clientY-giu.a,dx=x-giu.x;
+ if(!giu.s){if(Math.abs(dx)<9||Math.abs(dx)<Math.abs(y-giu.y)*.7)return;trascinato=1;giu.s=prepara(dx<0?1:-1,giu.y>H*.4?H:0);if(!giu.s){giu=null;return}giu.x0=x}
+ const s=giu.s,dt=e.timeStamp-giu.tt;if(dt>0){giu.v=giu.v*.5+(e.clientX-giu.tx)/dt*.5;giu.tx=e.clientX;giu.tt=e.timeStamp}
+ // l'angolo segue il dito: chi parte da meta' pagina guida comunque tutto il giro
+ const d=x-giu.x0;if(s.dir>0)s.x=W+Math.min(0,d*2*W/Math.max(W*.55,giu.x0));else s.x=-W+Math.max(0,d*2*W/Math.max(W*.55,W-giu.x0));
+ const k=1-Math.abs(s.x)/W;s.y=s.cy+(y-giu.y)*.6+(s.cy?-1:1)*Math.max(0,k)*H*.05;if(!s.ferma){s.ferma=1;requestAnimationFrame(()=>{s.ferma=0;if(gira===s&&!s.auto)piega(s.sopra,s.x,s.y,s.cy)})}});
+const lascia=e=>{if(!giu||e.pointerId!=giu.id)return;const s=giu.s,v=giu.v;giu=null;if(!s)return;const ok=s.dir>0?(s.x<W*.25||v<-.35):(s.x>-W*.25||v>.35);arriva(s,e.type!='pointercancel'&&ok,300+650*Math.abs((((s.dir>0)==ok?-W:W)-s.x)/(2*W)))};
+addEventListener('pointerup',lascia);addEventListener('pointercancel',lascia);
+libro.addEventListener('dragstart',e=>e.preventDefault());
+libro.addEventListener('click',e=>{if(trascinato||gira){trascinato=0;return}const t=e.target.closest('[data-film],[data-era],[data-vai],[data-libro]');
+ if(!t){const x=e.clientX-libro.getBoundingClientRect().left;if(x>W*.8)vai(1);else if(x<W*.14)vai(-1);else if(cur==0)vai(1);return}
+ if(t.dataset.film)film(t.dataset.film);else if(t.dataset.vai){const n=+t.dataset.vai;vai(n>cur?1:-1,n)}else if(t.dataset.libro)apri(t.dataset.libro);
+ else{const f=P[cur].querySelector('.foglio'),e2=f.classList.toggle('e');t.textContent=e2?'Com’è adesso':'Com’era'}});
+// ---------- aprire e chiudere il libro ----------
+function apri(k){quale=k;libro.className=k;P.forEach(p=>p.remove());cv.insertAdjacentHTML('beforebegin',pagine(k,LIBRI[k]).join(''));P=[...libro.querySelectorAll('.pag')];P.forEach(p=>p.querySelectorAll('img').forEach(i=>i.decode&&i.decode().catch(()=>{})));cur=0;gira=null;adatta();mostra();$('scatola').classList.add('via');$('scatola').inert=true;setTimeout(angolo,900)}
+// all'inizio l'angolo della copertina si solleva da solo per far capire che si sfoglia
+function angolo(){if(gira||giu||cur||!$('scatola').classList.contains('via'))return;if(fermo)return;const s=prepara(1,H);const t0=performance.now();s.auto=1;const f=t=>{if(gira!==s)return;const k=Math.min(1,(t-t0)/2000),q=Math.sin(Math.PI*k);s.x=W-q*W*.42;s.y=H-q*H*.13;piega(s.sopra,s.x,s.y,H);if(k<1)requestAnimationFrame(f);else{gira=null;mostra()}};f(t0)}
+document.querySelectorAll('.libro').forEach(l=>{const f=()=>{if(l.classList.contains('su'))return;l.classList.add('su');setTimeout(()=>{apri(l.dataset.libro);setTimeout(()=>l.classList.remove('su'),700)},fermo?0:620)};l.addEventListener('click',f);l.addEventListener('keydown',e=>{if(e.key=='Enter'||e.key==' ')f()})});
+$('casa').onclick=()=>{gira=null;if(P.length)mostra();$('scatola').inert=false;$('scatola').classList.remove('via')};
+// ---------- filmati interi ----------
+let video=null,url='',giro=0;
+function film(id){const n=++giro;$('film').classList.add('si');$('attesa').textContent='Si apre la scena…';video=document.createElement('video');Object.assign(video,{playsInline:true,controls:true,preload:'auto',src:'../video/'+id+'.mp4'});const v=video;let riserva=0;
+ v.onplaying=()=>$('attesa').textContent='';v.onended=()=>chiudi();
+ // se il telefono non apre il file direttamente, lo si scarica tutto e poi parte
+ v.onerror=async()=>{if(riserva++||n!=giro){$('attesa').textContent='La scena non si apre. Controlla la connessione e riprova.';return}try{const r=await fetch('../video/'+id+'.mp4');if(!r.ok)throw 0;const b=await r.blob();if(n!=giro)return;url=URL.createObjectURL(new Blob([b],{type:'video/mp4'}));v.src=url;v.play().catch(()=>$('attesa').textContent='')}catch{$('attesa').textContent='La scena non si apre. Controlla la connessione e riprova.'}};
+ $('film').prepend(v);v.play().catch(()=>{if(!v.error)$('attesa').textContent=''});$('chiudi').focus({preventScroll:true})}
+function chiudi(){giro++;if(video){video.onerror=video.onended=null;video.pause();video.removeAttribute('src');video.load();video.remove();video=null}if(url){URL.revokeObjectURL(url);url=''}$('film').classList.remove('si')}
+$('chiudi').onclick=chiudi;
+// dalla pagina iniziale si arriva gia' sul quaderno toccato
+const q0=new URLSearchParams(location.search).get('k');if(LIBRI[q0]){$('scatola').style.transition='none';apri(q0);setTimeout(()=>$('scatola').style.transition='',300)}
+}</script></body></html>
