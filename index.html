@@ -20,7 +20,7 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 .carta{background:#3a6d92;overflow:hidden;color:#fff;padding:48px 18px 54px;text-align:center}.carta h2{font-size:clamp(30px,8.4vw,46px);line-height:1.6}.carta p{max-width:28em;margin:4px auto 10px}
 .fogli{display:block;position:relative;width:min(84vw,420px);aspect-ratio:1.2;margin:14px auto 26px}.fogli img{position:absolute;width:52%;height:auto;top:7%;border-radius:3px;box-shadow:0 8px 24px #0f1b2870}.fogli img:first-child{left:3%;transform:rotate(-5deg)}.fogli img:last-child{right:3%;top:11%;transform:rotate(5deg)}
 footer{padding:26px 20px calc(30px + env(safe-area-inset-bottom));text-align:center;color:#d9e3ec;font-size:14.5px}footer a{color:inherit}
-</style></head><body><script src="menu.js?v=1"></script>
+</style></head><body><script src="menu.js?v=2"></script>
 <section id="su"><h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)">Il libro dei bambini</h1><svg viewBox="0 0 540 860"><path d="M215 -400H325L500 520H40z" fill="#ffe9b8" opacity=".2"></path><g font-family="Corsivo" font-size="43" fill="#fff8e8" text-anchor="middle"><text x="270" y="86">Erano in soffitta.</text><text x="270" y="160">Adesso si aprono.</text></g><g transform="translate(0 190)"><ellipse cx="270" cy="585" rx="215" ry="22" fill="#0b1a27" opacity=".45"></ellipse><path d="M92 262L20 196L170 172L188 236z" fill="#b98955"></path><path d="M448 262L520 196L370 172L352 236z" fill="#b98955"></path><path d="M92 262L188 226H352L448 262L352 300H188z" fill="#5d3f22"></path><g class="libro" data-libro="sofia" tabindex="0" role="button" aria-label="Apri il libro di Sofia" transform="translate(84 66) rotate(-8)"><g class="alza"><rect width="168" height="250" rx="7" fill="#c04c31"></rect><rect width="160" height="250" rx="7" fill="#e4684a"></rect><rect width="17" height="250" rx="7" fill="#0002"></rect><path d="M160 0v34l-34 -34z" fill="#c04c31"></path><rect x="25" y="34" width="124" height="76" rx="5" fill="#fffdf6"></rect><rect x="29" y="38" width="116" height="68" rx="3" fill="none" stroke="#e4684a" stroke-width="1.6"></rect><text x="87" y="83" text-anchor="middle" font-family="Corsivo" font-size="30" fill="#24324a">Sofia</text></g></g><g class="libro" data-libro="matteo" tabindex="0" role="button" aria-label="Apri il libro di Matteo" transform="translate(286 44) rotate(7)"><g class="alza"><rect width="168" height="250" rx="7" fill="#376384"></rect><rect width="160" height="250" rx="7" fill="#4f80a6"></rect><rect width="17" height="250" rx="7" fill="#0002"></rect><path d="M160 0v34l-34 -34z" fill="#376384"></path><rect x="25" y="34" width="124" height="76" rx="5" fill="#fffdf6"></rect><rect x="29" y="38" width="116" height="68" rx="3" fill="none" stroke="#4f80a6" stroke-width="1.6"></rect><text x="87" y="83" text-anchor="middle" font-family="Corsivo" font-size="30" fill="#24324a">Matteo</text></g></g><path d="M92 262H448V572Q448 580 440 580H100Q92 580 92 572z" fill="#cfa06a"></path><path d="M92 262H448V276H92z" fill="#e0b783"></path><path d="M92 262L58 336L236 330L270 262z" fill="#dab07b"></path><path d="M448 262L482 336L304 330L270 262z" fill="#d3a770"></path><path d="M58 336L236 330L238 336L60 343z M482 336L304 330L302 336L480 343z" fill="#a97b49"></path><g font-family="Gochi" fill="#4a331d" text-anchor="middle"><text x="270" y="432" font-size="54" transform="rotate(-2 270 432)">QUADERNI</text><text x="270" y="480" font-size="32" transform="rotate(-2 270 478)">elementari, non buttare!</text></g><path d="M150 504q60 -9 118 -3t124 -5" stroke="#4a331d" stroke-width="3.5" fill="none" stroke-linecap="round"></path><text x="270" y="646" text-anchor="middle" font-family="Testo" font-weight="700" font-size="23" fill="#ffe9b8">Tocca il quaderno che vuoi aprire</text></g></svg></section>
 <style>
 .scene{padding:34px 16px 48px;max-width:1000px;margin:auto}.scene h1{font-size:clamp(30px,8.4vw,46px);line-height:1.6;text-align:center}.scene>p{text-align:center;max-width:30em;margin:6px auto 26px}
@@ -51,14 +51,44 @@ footer{padding:26px 20px calc(30px + env(safe-area-inset-bottom));text-align:cen
 .pd h3{font-size:23px;line-height:1.65}.nota{font-size:14.5px;color:#43516a}
 @media(min-width:820px){.pd{display:grid;grid-template-columns:1.1fr 1fr;gap:0 44px;padding:36px 28px}.palco{grid-row:1/6;height:min(78dvh,640px)}.conf{width:min(100%,calc(min(78dvh,640px)*var(--r)))}.pd h2{margin-top:0}}
 </style>
-<style>.scene h2.gr{font-size:clamp(30px,8.4vw,46px);line-height:1.6;text-align:center}@media(max-width:819px){.pd{padding-top:14px}.pd .palco{height:min(112vw,calc(56dvh - 40px))}.pd .conf{width:min(100%,calc(min(112vw,max(56dvh - 40px,300px))*var(--r)))}}</style>
+<style>.scene h2.gr{font-size:clamp(30px,8.4vw,46px);line-height:1.6;text-align:center}</style>
 <section class="tutto" id="video"><h2>Il video intero</h2><p>Sei disegni, sei storie, una dopo l’altra. Da guardare tutti insieme.</p><button id="intero" aria-label="Guarda il video intero, 8 minuti"><span class="cop"><img src="video/c_intero.jpg" alt=""><i><svg viewBox="0 0 26 26"><path d="M5 2l19 11L5 24z" fill="#d9583b"/></svg></i></span></button><small>8 minuti, con musica e voce</small></section>
 <div class="sonno"><section class="scene"><h2 class="gr">I disegni che si svegliano</h2><p>Tocca una copertina: la scena si apre a schermo intero.</p><div class="griglia" id="griglia"></div></section></div>
 <div class="chiaro"><section class="pd" id="prima-dopo"><div class="palco"><div class="conf" id="conf"><img id="dop" alt=""><img id="pri" class="pri" alt=""><i></i><b class="d">Dopo</b><b class="p">Prima</b><input id="cur" type="range" min="0" max="100" value="50" aria-label="Sposta la linea tra prima e dopo"></div></div>
 <h2>Com’era, com’è</h2><p>Scegli un disegno e trascina la linea.</p><div class="mini" id="mini"></div><div aria-live="polite"><h3 id="tit"></h3><p id="che"></p><p class="nota" id="nota"></p></div></section></div>
 <section class="carta" id="stampa"><h2>Versione stampabile</h2><p>Le pagine dei due libri in formato A4: si sfogliano, si stampano in casa e si mandano su WhatsApp.</p><a class="fogli" href="stampa/" aria-label="Apri la versione stampabile"><img src="stampa/sofia-01.jpg" alt="" width="1240" height="1754" loading="lazy"><img src="stampa/matteo-01.jpg" alt="" width="1240" height="1754" loading="lazy"></a><a class="tasto" href="stampa/">Apri le pagine da stampare</a></section>
+<style>
+.col{background:#ffe3a3;padding:44px 18px 40px;overflow:hidden;text-align:center}.col h2{font-size:clamp(30px,8.4vw,46px);line-height:1.6}.col>p{max-width:28em;margin:4px auto 22px}
+.album{display:flex;gap:16px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -18px;padding:4px max(8vw,calc(50vw - 440px)) 16px}.album::-webkit-scrollbar{display:none}
+.album button{display:block;flex:0 0 min(84vw,432px);scroll-snap-align:center}.album span{position:relative;display:block;aspect-ratio:1.5;border:2.5px solid #24324a;border-radius:14px;overflow:hidden;background:#fffefa;box-shadow:0 8px 20px #6b4a1040}
+.album canvas,.album img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.album img{mix-blend-mode:multiply}
+.album h3{font-size:24px;line-height:1.7;margin-top:6px}.album b{display:flex;align-items:center;justify-content:center;width:fit-content;min-height:50px;margin:4px auto 0;border-radius:25px;padding:0 28px;background:#c9492d;color:#fff;font-size:18px}
+#colora{position:fixed;inset:0;z-index:30;background:#24435a;display:none;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}#colora.si{display:block}
+/* il tavolo e' sempre in orizzontale: con il telefono dritto viene girato lui */
+#tavolo{position:absolute;left:0;top:0;container-type:size;color:#24324a;transform-origin:0 0}
+#lavoro{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2.6cqh;padding:3cqh}
+#posto{display:grid;place-items:center;container-type:size}#foglio{position:relative;width:min(100cqw,calc(100cqh*var(--r)));aspect-ratio:var(--r);background:#fffefa;border-radius:8px;overflow:hidden;box-shadow:0 5px 18px #0006;touch-action:none;cursor:crosshair}
+#foglio canvas,#foglio img{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}#foglio img{mix-blend-mode:multiply}
+#astuccio{width:max(48cqh,176px);display:grid;grid-template-rows:minmax(0,1fr) auto auto;gap:2.4cqh}
+#matite{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:minmax(0,1fr);gap:0 1.6cqh;background:#17293a;border-radius:14px;padding:1.4cqh 0;overflow:hidden}
+#matite button{position:relative}#matite svg{position:absolute;left:14%;top:8%;width:120%;height:84%;transition:transform .16s}#matite button[aria-pressed=true] svg{transform:translateX(-13%) scale(1.06)}#matite button:nth-child(odd) svg{width:96%;left:16%}#matite button:nth-child(odd){overflow:hidden}#matite button:nth-child(even) svg{left:14%}
+.arnesi{display:grid;grid-template-columns:1fr 1fr;gap:1.6cqh}.arnesi button,#finito{min-height:max(11.4cqh,38px);border-radius:12px;background:#fdf3dc;font-weight:700;font-size:max(4.2cqh,14px);line-height:1.1}
+.arnesi button[aria-pressed=true]{background:#f3c23c}.arnesi button:disabled{opacity:.45}#finito{background:#c9492d;color:#fff;font-size:max(5.2cqh,17px);min-height:max(13cqh,44px)}
+#esci{position:absolute;left:4.4cqh;top:4.4cqh;width:44px;height:44px;border-radius:50%;background:#24324a;color:#fff;display:grid;place-items:center;z-index:3;box-shadow:0 2px 8px #0005}
+#gira{position:absolute;inset:0;z-index:4;background:#17293ae8;color:#fdf3dc;display:none;place-content:center;justify-items:center;gap:14px;text-align:center;font:400 27px/1.6 Corsivo,cursive}#gira.si{display:grid}#gira svg{width:92px;animation:gira 2.2s ease-in-out infinite}@keyframes gira{0%,15%{transform:rotate(90deg)}60%,100%{transform:rotate(0)}}
+/* in cornice */
+#mostra{position:absolute;inset:0;z-index:5;background:radial-gradient(90% 120% at 40% 40%,#fff1cd,#f3cf86);display:none;grid-template-columns:minmax(0,1fr) auto;gap:4cqh;padding:4cqh;align-items:center}#mostra.si{display:grid}
+#mostra .q{height:100%;display:grid;place-items:center;container-type:size}#mostra img{max-width:100%;max-height:100cqh;filter:drop-shadow(0 6px 12px #6b4a1066);animation:appendi .7s cubic-bezier(.3,1.5,.5,1)}@keyframes appendi{from{transform:scale(.8) rotate(-5deg);opacity:0}}
+#mostra .l{width:max(60cqh,206px);display:grid;gap:2.6cqh;text-align:center}#mostra h2{font-size:max(8cqh,26px);line-height:1.5}#mostra button{min-height:max(13cqh,44px);border-radius:28px;font-weight:700;font-size:max(5cqh,17px);background:#c9492d;color:#fff;padding:0 12px}#mostra button+button{background:#fffefa;color:#24324a;box-shadow:inset 0 0 0 2.5px #24324a}#mostra p{font-size:14px;min-height:1.4em}
+</style>
+<section class="col" id="colora-tu" data-fuori><h2>Colora tu</h2><p>Scegli un disegno e coloralo con il dito. È una copia: l’originale resta com’è.</p><div class="album" id="album"></div></section>
 <footer>Esempio dimostrativo: nomi, date e frasi sono inventati.<br>Disegni: progetto Animated Drawings di Meta, <a href="LICENZA-DISEGNI.txt">licenza MIT</a>.</footer>
 <div id="film" role="dialog" aria-modal="true" aria-label="Video"><p id="attesa"></p><div id="dopo"><h2 id="fatto"></h2><button id="prossima"></button><button id="rivedi">Rivedi questa scena</button></div><button id="chiudi" aria-label="Chiudi"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M3 3l14 14M17 3L3 17" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button></div>
+<div id="colora" role="dialog" aria-modal="true" aria-label="Colora il disegno"><div id="tavolo"><div id="lavoro"><div id="posto"><div id="foglio"><canvas id="colori"></canvas><img id="segno" alt=""></div></div>
+<div id="astuccio"><div id="matite" role="group" aria-label="Matite"></div><div class="arnesi"><button id="gomma" aria-pressed="false">Gomma</button><button id="punta" aria-pressed="false">Punta fine</button><button id="annulla">Indietro</button><button id="daccapo">Daccapo</button></div><button id="finito">Fatto!</button></div></div>
+<button id="esci" aria-label="Chiudi"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M3 3l14 14M17 3L3 17" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button>
+<div id="mostra"><div class="q"><img id="quadro" alt="Il disegno colorato, in cornice"></div><div class="l"><h2>Che bello!</h2><button id="manda">Manda o salva</button><button id="ancora">Coloro ancora</button><button id="torna">Ho finito</button><p id="detto" role="status"></p></div></div></div>
+<div id="gira"><svg viewBox="0 0 100 100" fill="none" stroke="#f3c23c" stroke-width="5"><rect x="6" y="27" width="88" height="46" rx="9"/><path d="M84 44v12" stroke-linecap="round"/></svg><span>Gira il telefono</span></div></div>
 <script>{
 const $=i=>document.getElementById(i);
 const S=[['salvadanaio','Il salvadanaio','Sofia, prima elementare','1:13'],['pompiere','Da grande…','Matteo, prima elementare','1:11, con voce'],['mostro','Il mio mostro buono','Sofia, seconda elementare','1:09'],['aglio','L’aglio coraggioso','Matteo, seconda elementare','1:15'],['festa','La festa in cucina','Sofia, terza elementare','1:23'],['insetto','L’abbracciatutti','Matteo, terza elementare','1:13']],INT=['intero','Il video intero'];const dati=i=>i<0?INT:S[i];
@@ -95,6 +125,62 @@ c.addEventListener('pointerdown',e=>{giu=1;giro++;c.setPointerCapture(e.pointerI
 apri(0);
 // la linea si muove da sola quando la sezione arriva sullo schermo
 let visto=0;new IntersectionObserver((e,o)=>{if(e[0].isIntersecting&&!visto){visto=1;o.disconnect();invito()}},{threshold:.6}).observe(c);
+}</script>
+<script>{
+const $=i=>document.getElementById(i),BASE='colora/';
+const D=[{id:'salvadanaio',t:'Il salvadanaio',di:'Sofia',w:1600,h:960},{id:'insetto',t:'L’abbracciatutti',di:'Matteo',w:1600,h:1145}];
+const C=[['rosso','#e0332b'],['arancione','#f58220'],['giallo','#fcc917'],['verde chiaro','#7cc142'],['verde','#1f8f4d'],['azzurro','#4fb4e8'],['blu','#2a55b8'],['viola','#8a4bb0'],['rosa','#f06ea9'],['marrone','#8c5a32']];
+let col=0,gomma=false,fine=false,qui=null,giu=null,salva=null;
+if(self.claude?.use)claude.use('downloads').then(d=>salva=d).catch(()=>{});
+// ---------- grana del pastello: i buchini della carta stanno sempre nello stesso posto, come nel foglio vero ----------
+const G=256,grana=(()=>{let s=7;const r=()=>(s=(s*16807)%2147483647)/2147483647,a=new Float32Array(G*G),b=new Float32Array(G*G);for(let i=0;i<a.length;i++)a[i]=r();
+ for(let y=0;y<G;y++)for(let x=0;x<G;x++){let v=0,n=0;for(let j=-1;j<2;j++)for(let i=-2;i<3;i++){const p=(j||i)?1:2;v+=p*a[((y+j+G)%G)*G+(x+i-j+G)%G];n+=p}b[y*G+x]=v/n}return b})();
+const trame=C.map(([,c])=>{const k=document.createElement('canvas');k.width=k.height=G;const g=k.getContext('2d'),d=g.createImageData(G,G),v=[1,3,5].map(i=>parseInt(c.slice(i,i+2),16));for(let i=0;i<G*G;i++){const q=grana[i],a=Math.max(0,Math.min(1,(q-.37)*9)),l=(q-.5)*46;for(let j=0;j<3;j++)d.data[i*4+j]=Math.max(0,Math.min(255,v[j]+l));d.data[i*4+3]=255*(.1+.86*a)}g.putImageData(d,0,0);return k});
+const tela=$('colori'),g=tela.getContext('2d'),motivi=trame.map(t=>g.createPattern(t,'repeat'));
+// un tratto = un colore, una punta e i suoi punti. Il foglio si ridisegna dai tratti: cosi' "Indietro" funziona sempre
+function tratto(x,s,da=1){const p=s.p;x.lineCap=x.lineJoin='round';x.lineWidth=s.r;x.globalCompositeOperation=s.c<0?'destination-out':'source-over';x.strokeStyle=s.c<0?'#000':motivi[s.c];x.beginPath();
+ if(p.length<2){x.moveTo(p[0][0],p[0][1]);x.lineTo(p[0][0]+.1,p[0][1]);x.stroke();return}
+ for(let i=Math.max(1,da);i<p.length;i++){const a=i>1?[(p[i-2][0]+p[i-1][0])/2,(p[i-2][1]+p[i-1][1])/2]:p[0],m=[(p[i-1][0]+p[i][0])/2,(p[i-1][1]+p[i][1])/2];x.moveTo(a[0],a[1]);x.quadraticCurveTo(p[i-1][0],p[i-1][1],m[0],m[1])}x.stroke()}
+const vivi=d=>{let i=d.s.length;while(i--)if(d.s[i].via)return d.s.slice(i+1);return d.s};
+// ogni tanto si fissa una copia, per non ridisegnare centinaia di tratti
+function tutto(x,d){x.globalCompositeOperation='source-over';x.clearRect(0,0,d.w,d.h);for(const s of vivi(d))tratto(x,s)}
+const chiave=d=>'colora-'+d.id;const ricorda=d=>{try{localStorage.setItem(chiave(d),JSON.stringify(d.s))}catch{}};
+D.forEach(d=>{d.s=[];try{const v=JSON.parse(localStorage.getItem(chiave(d)));if(Array.isArray(v))d.s=v}catch{}});
+// ---------- album ----------
+$('album').innerHTML=D.map((d,i)=>`<button data-i="${i}"><span><canvas width="800" height="${Math.round(d.h/2)}"></canvas><img src="${BASE}${d.id}.jpg" alt="${d.t}, da colorare"></span><h3>${d.t}</h3><b>${d.s.length?'Continua a colorare':'Coloralo'}</b></button>`).join('');
+function anteprima(d){const b=$('album').children[D.indexOf(d)],k=b.querySelector('canvas'),x=k.getContext('2d');const t=document.createElement('canvas');t.width=d.w;t.height=d.h;tutto(t.getContext('2d'),d);x.clearRect(0,0,k.width,k.height);x.drawImage(t,0,0,k.width,k.height);b.querySelector('b').textContent=vivi(d).length?'Continua a colorare':'Coloralo'}
+D.forEach(d=>d.s.length&&anteprima(d));
+// ---------- matite ----------
+$('matite').innerHTML=C.map(([n,c],i)=>`<button data-c="${i}" aria-label="${n}" aria-pressed="${!i}"><svg viewBox="0 0 120 30" preserveAspectRatio="xMinYMid slice"><path d="M30 3H120V27H30z" fill="${c}"/><path d="M30 3H120V10H30z" fill="#fff" opacity=".28"/><path d="M30 20H120V27H30z" fill="#000" opacity=".16"/><path d="M30 3L5 13.6V16.4L30 27L26 21L30 15L26 9z" fill="#f0cf9c"/><path d="M12 10.6L2 15L12 19.4z" fill="${c}"/></svg></button>`).join('');
+const stato=()=>{[...$('matite').children].forEach((b,i)=>b.setAttribute('aria-pressed',!gomma&&i==col));$('gomma').setAttribute('aria-pressed',gomma);$('punta').setAttribute('aria-pressed',fine);$('annulla').disabled=!qui?.s.length;$('daccapo').disabled=!qui||!vivi(qui).length};
+$('matite').addEventListener('click',e=>{const b=e.target.closest('button');if(b){col=+b.dataset.c;gomma=false;stato()}});
+$('gomma').onclick=()=>{gomma=!gomma;stato()};$('punta').onclick=()=>{fine=!fine;stato()};
+$('annulla').onclick=()=>{qui.s.pop();tutto(g,qui);ricorda(qui);stato()};$('daccapo').onclick=()=>{qui.s.push({via:1});tutto(g,qui);ricorda(qui);stato()};
+// ---------- tavolo sempre in orizzontale ----------
+let girato=false,tg=0;
+function misura(){const w=innerWidth,h=innerHeight,T=$('tavolo').style;girato=h>w;if(girato){T.width=h+'px';T.height=w+'px';T.transform=`translateX(${w}px) rotate(90deg)`}else{T.width=w+'px';T.height=h+'px';T.transform='none'}if(!girato)$('gira').classList.remove('si')}
+addEventListener('resize',misura);
+function apri(d){qui=d;tela.width=d.w;tela.height=d.h;$('foglio').style.setProperty('--r',d.w/d.h);$('segno').src=BASE+d.id+'.jpg';$('segno').alt=d.t;tutto(g,d);$('mostra').classList.remove('si');$('colora').classList.add('si');document.documentElement.style.overflow='hidden';misura();stato();clearTimeout(tg);if(girato){$('gira').classList.add('si');tg=setTimeout(()=>$('gira').classList.remove('si'),2600)}}
+function chiudi(){giu=null;$('colora').classList.remove('si');document.documentElement.style.overflow='';if(qui)anteprima(qui);const i=D.indexOf(qui);qui=null;$('album').children[i]?.focus({preventScroll:true})}
+$('album').addEventListener('click',e=>{const b=e.target.closest('button');if(b)apri(D[+b.dataset.i])});$('esci').onclick=chiudi;$('gira').onclick=()=>$('gira').classList.remove('si');
+// ---------- il dito ----------
+const F=$('foglio'),punto=e=>{const r=F.getBoundingClientRect();let u=(e.clientX-r.left)/r.width,v=(e.clientY-r.top)/r.height;if(girato)[u,v]=[v,1-u];return[Math.round(u*qui.w),Math.round(v*qui.h)]};
+F.addEventListener('pointerdown',e=>{if(giu||e.button>0)return;e.preventDefault();try{F.setPointerCapture(e.pointerId)}catch{}giu={id:e.pointerId,s:{c:gomma?-1:col,r:gomma?(fine?46:110):(fine?22:64),p:[punto(e)]}};tratto(g,giu.s)});
+F.addEventListener('pointermove',e=>{if(!giu||e.pointerId!=giu.id)return;const p=giu.s.p,n=p.length;for(const q of e.getCoalescedEvents?.().length?e.getCoalescedEvents():[e]){const a=punto(q),b=p[p.length-1];if(Math.hypot(a[0]-b[0],a[1]-b[1])>5)p.push(a)}if(p.length>n)tratto(g,giu.s,n)});
+const su=e=>{if(!giu||e.pointerId!=giu.id)return;qui.s.push(giu.s);giu=null;ricorda(qui);stato()};F.addEventListener('pointerup',su);F.addEventListener('pointercancel',su);
+$('colora').addEventListener('touchmove',e=>e.cancelable&&e.preventDefault(),{passive:false});
+addEventListener('keydown',e=>{if(e.key=='Escape'&&qui)chiudi()});
+// ---------- in cornice ----------
+let foto=null;
+$('finito').onclick=async()=>{const d=qui,M=120,B=54,S=150,L=d.w+2*(M+B),A=d.h+2*(M+B)+S-40,k=document.createElement('canvas');k.width=L;k.height=A;const x=k.getContext('2d');await document.fonts.load('80px Corsivo','Il');await $('segno').decode().catch(()=>{});
+ const l=x.createLinearGradient(0,0,L,A);l.addColorStop(0,'#c98d4b');l.addColorStop(.5,'#a86c33');l.addColorStop(1,'#8a5426');x.fillStyle=l;x.fillRect(0,0,L,A);
+ x.lineWidth=3;for(let i=0;i<B;i+=9){x.strokeStyle=i%18?'#5e371633':'#ffe1b033';x.strokeRect(i+4,i+4,L-2*i-8,A-2*i-8)}x.strokeStyle='#5e371688';x.beginPath();for(const[a,b,q,w]of[[0,0,B,B],[L,0,L-B,B],[0,A,B,A-B],[L,A,L-B,A-B]]){x.moveTo(a,b);x.lineTo(q,w)}x.stroke();
+ x.fillStyle='#fffdf6';x.shadowColor='#0007';x.shadowBlur=18;x.fillRect(B,B,L-2*B,A-2*B);x.shadowColor='transparent';
+ const f=document.createElement('canvas');f.width=d.w;f.height=d.h;const y=f.getContext('2d');y.fillStyle='#fffefa';y.fillRect(0,0,d.w,d.h);y.drawImage(tela,0,0);y.globalCompositeOperation='multiply';y.drawImage($('segno'),0,0,d.w,d.h);
+ x.drawImage(f,M+B,M+B);x.strokeStyle='#24324a55';x.lineWidth=3;x.strokeRect(M+B,M+B,d.w,d.h);x.fillStyle='#24324a';x.textAlign='center';x.font='84px Corsivo';x.fillText(d.t,L/2,A-B-112);x.font='600 40px Testo';x.fillText(`Disegno di ${d.di}, colorato da me`,L/2,A-B-42);
+ const b=await new Promise(r=>k.toBlob(r,'image/jpeg',.92));foto=new File([b],`${d.t.replace('’',' ')} colorato.jpg`,{type:'image/jpeg'});if($('quadro').src)URL.revokeObjectURL($('quadro').src);$('quadro').src=URL.createObjectURL(b);$('detto').textContent='';$('mostra').classList.add('si')};
+$('torna').onclick=chiudi;$('ancora').onclick=()=>$('mostra').classList.remove('si');
+$('manda').onclick=async()=>{if(!foto)return;try{if(salva)await salva.save({filename:foto.name,data:foto});else if(navigator.canShare?.({files:[foto]}))await navigator.share({files:[foto]});else{const a=document.createElement('a');a.href=URL.createObjectURL(foto);a.download=foto.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),6e4);$('detto').textContent='Salvato nei download.'}}catch(e){if(e?.name!='AbortError'&&e?.code!='declined')$('detto').textContent='Il menu non si è aperto. Riprova.'}};
 }</script>
 <script>{
 // lo scatolone: il quaderno toccato si solleva e si apre il suo libro

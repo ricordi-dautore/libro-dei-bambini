@@ -21,6 +21,6 @@ Z.onclick=()=>M.scrollTo({left:Z.textContent==='›'?M.scrollWidth:0,behavior:mo
 const mostra=()=>{freccia();if(pag){const a=voci.find(a=>a.dataset.k==pag);if(a){a.classList.add('qui');a.setAttribute('aria-current','page');centro(a,'auto')}}freccia()};mostra();document.fonts?.ready.then(mostra);
 if(!pag)addEventListener('DOMContentLoaded',()=>{const sez=voci.map(a=>{const h=a.getAttribute('href');return h[0]=='#'?document.querySelector(h):null});let att=-2;
  document.querySelector('#menu .casa').addEventListener('click',e=>{e.preventDefault();history.replaceState(null,'',location.pathname);scrollTo({top:0,behavior:moto})});
- const spia=()=>{let k=-1;sez.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<innerHeight*.4)k=i});if(k===att)return;att=k;voci.forEach((a,i)=>a.classList.toggle('qui',i===k));centro(voci[Math.max(k,0)],moto)};
+ const spia=()=>{let k=-1;sez.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<innerHeight*.4)k=i});const f=document.querySelector('[data-fuori]');if(f&&f.getBoundingClientRect().top<innerHeight*.4)k=-1;if(k===att)return;att=k;voci.forEach((a,i)=>a.classList.toggle('qui',i===k));if(k>=0||scrollY<innerHeight)centro(voci[Math.max(k,0)],moto)};
  addEventListener('scroll',spia,{passive:true});spia()});
 })();
