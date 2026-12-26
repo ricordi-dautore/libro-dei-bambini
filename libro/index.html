@@ -19,9 +19,9 @@ h1,h2,.c{font-family:Corsivo,cursive;font-weight:400}
 button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation}
 button:focus-visible{outline:3px solid #f3c23c;outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style></head><body><script src="../menu.js?v=2" data-base="../" data-pagina="libro"></script>
+</style></head><body><script src="../menu.js?v=3" data-base="../" data-pagina="libro"></script>
 <style>
-#menu{position:fixed!important;left:0;right:0}#scatola{position:fixed;inset:60px 0 0;display:grid;place-items:center;background:radial-gradient(90% 60% at 50% 50%,#5b7f97 0,#2f4c63 48%,#1d3346 100%);transition:opacity .6s;z-index:3}
+#menu{position:fixed!important;left:0;right:0}#scatola{position:fixed;inset:60px 0 0;display:none;place-items:center;background:radial-gradient(90% 60% at 50% 50%,#5b7f97 0,#2f4c63 48%,#1d3346 100%);transition:opacity .6s;z-index:3}
 #scatola.via{opacity:0;pointer-events:none}
 #scatola>svg{width:100%;height:100%;display:block}
 .libro{cursor:pointer;outline:none}.libro .alza{transition:transform .75s cubic-bezier(.3,.9,.3,1)}
@@ -191,7 +191,7 @@ libro.addEventListener('click',e=>{if(trascinato||gira){trascinato=0;return}cons
  if(t.dataset.film)film(t.dataset.film);else if(t.dataset.vai){const n=+t.dataset.vai;vai(n>cur?1:-1,n)}else if(t.dataset.libro)apri(t.dataset.libro);
  else{const f=P[cur].querySelector('.foglio'),e2=f.classList.toggle('e');t.textContent=e2?'Com’è adesso':'Com’era'}});
 // ---------- aprire e chiudere il libro ----------
-function apri(k){quale=k;libro.className=k;P.forEach(p=>p.remove());cv.insertAdjacentHTML('beforebegin',pagine(k,LIBRI[k]).join(''));P=[...libro.querySelectorAll('.pag')];P.forEach(p=>p.querySelectorAll('img').forEach(i=>i.decode&&i.decode().catch(()=>{})));cur=0;gira=null;adatta();mostra();$('scatola').classList.add('via');$('scatola').inert=true;setTimeout(angolo,900)}
+function apri(k){quale=k;try{localStorage.setItem('quaderno',k)}catch{}libro.className=k;P.forEach(p=>p.remove());cv.insertAdjacentHTML('beforebegin',pagine(k,LIBRI[k]).join(''));P=[...libro.querySelectorAll('.pag')];P.forEach(p=>p.querySelectorAll('img').forEach(i=>i.decode&&i.decode().catch(()=>{})));cur=0;gira=null;adatta();mostra();$('scatola').classList.add('via');$('scatola').inert=true;setTimeout(angolo,900)}
 // all'inizio l'angolo della copertina si solleva da solo per far capire che si sfoglia
 function angolo(){if(gira||giu||cur||!$('scatola').classList.contains('via'))return;if(fermo)return;const s=prepara(1,H);const t0=performance.now();s.auto=1;const f=t=>{if(gira!==s)return;const k=Math.min(1,(t-t0)/2000),q=Math.sin(Math.PI*k);s.x=W-q*W*.42;s.y=H-q*H*.13;piega(s.sopra,s.x,s.y,H);if(k<1)requestAnimationFrame(f);else{gira=null;mostra()}};f(t0)}
 document.querySelectorAll('.libro').forEach(l=>{const f=()=>{if(l.classList.contains('su'))return;l.classList.add('su');setTimeout(()=>{apri(l.dataset.libro);setTimeout(()=>l.classList.remove('su'),700)},fermo?0:620)};l.addEventListener('click',f);l.addEventListener('keydown',e=>{if(e.key=='Enter'||e.key==' ')f()})});
@@ -206,5 +206,6 @@ function film(id){const n=++giro;$('film').classList.add('si');$('attesa').textC
 function chiudi(){giro++;if(video){video.onerror=video.onended=null;video.pause();video.removeAttribute('src');video.load();video.remove();video=null}if(url){URL.revokeObjectURL(url);url=''}$('film').classList.remove('si')}
 $('chiudi').onclick=chiudi;
 // dalla pagina iniziale si arriva gia' sul quaderno toccato
-const q0=new URLSearchParams(location.search).get('k');if(LIBRI[q0]){$('scatola').style.transition='none';apri(q0);setTimeout(()=>$('scatola').style.transition='',300)}
+let q0=new URLSearchParams(location.search).get('k');if(!LIBRI[q0])try{q0=localStorage.getItem('quaderno')}catch{}if(!LIBRI[q0])q0='sofia';apri(q0);
+$('casa').onclick=()=>location.href='../';
 }</script></body></html>

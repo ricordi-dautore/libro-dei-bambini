@@ -1,6 +1,6 @@
 // menu.js : la riga in alto, uguale in tutte le pagine del sito. Per aggiungere una voce basta una riga in VOCI
 (()=>{const me=document.currentScript,B=me.dataset.base||'',pag=me.dataset.pagina||'';
-const VOCI=[['Libro','libro/','libro'],['Video','#video'],['Prima e dopo','#prima-dopo'],['Da stampare',pag=='stampa'?'stampa/':'#stampa','stampa']];
+const VOCI=[['Libro','libro/','libro'],['Video','#video'],['Prima e dopo','#prima-dopo'],['Da stampare',pag=='stampa'?'stampa/':'#stampa','stampa'],['Nonni','#nonni']];
 const st=document.createElement('style');st.textContent=`
 html{scroll-behavior:smooth;scroll-padding-top:60px}@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 #menu{position:sticky;top:0;z-index:10;height:60px;background:#17293a;color:#fdf3dc;display:flex;align-items:center;gap:0 14px;padding:0 10px 0 16px;font:600 15px/1.2 Testo,system-ui,sans-serif;box-shadow:0 2px 10px #0003;user-select:none;-webkit-user-select:none}
